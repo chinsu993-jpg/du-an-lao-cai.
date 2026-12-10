@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng 6 đòn bẩy</title>
+<meta name="claude:search" content="Bảng tính 6 đòn bẩy lợi nhuận cho một đại lý du lịch: số lead, tỷ lệ chốt, số khách mỗi đơn, giá tour, số lần mua và tỷ lệ hoa hồng. Gõ số cho kịch bản hiện tại và mục tiêu, xem ngay lãi lỗ theo tháng, theo năm, từng tour và kế hoạch theo quý. Tông chàm và đồng, có thác lãi lỗ vẽ bằng thanh ngang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a money tool the owner types into, calm and exact
+   IDEA the Trip Xin Chào back-office ledger: lever inputs on the left, the profit waterfall on the right
+   PICTURE profit waterfall from commission down to profit after tax, A and B side by side, redrawn as numbers change
+   COLOUR chàm night band, giấy paper ground, đồng accent for the target, gạch for costs, tốt for profit
+   TYPE Fraunces for titles and big figures + Be Vietnam Pro for text
+   LAYOUT laptop: inputs left / result right; phone: title, result, inputs; tables below full width */
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F0E6,#0E1730);--the:light-dark(#FCFAF5,#16213F);--the2:light-dark(#ECE5D6,#1E2B52);
+--ink:light-dark(#161C2C,#EDE7DA);--phu:light-dark(#4C5262,#B9BDCB);--ke:light-dark(rgba(22,28,44,.14),rgba(237,231,218,.16));
+--cham:light-dark(#1B2B57,#9FB2E6);--dem:#0E1730;--dong:light-dark(#9A7428,#D9B66C);--dong-n:light-dark(#EFE4CB,#3A3220);
+--gach:light-dark(#B4492F,#E58A70);--gach-n:light-dark(#F8E8E2,#3B2320);--tot:light-dark(#1F5136,#7FC49B);--tot-n:light-dark(#DDEBE2,#1C3328);
+--chu:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--de:"Fraunces","Noto Serif","Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--chu);overflow-x:clip}
+h1,h2,h3{font-family:var(--de);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.6vw,44px)}h2{font-size:clamp(22px,2.8vw,28px)}h3{font-size:18px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.bia{background:var(--dem);color:#EDE7DA;padding:26px 0 22px}
+.bia .wrap{display:grid;gap:8px}
+.bia p{color:#B9BDCB;max-width:72ch}
+.bia .kl{color:#EDE7DA;font-size:18px}
+.bia .kl b{color:#D9B66C;font-weight:600}
+.muc{position:sticky;top:0;z-index:5;background:var(--dem);border-top:1px solid rgba(255,255,255,.08)}
+.muc .wrap{display:flex;gap:2px;overflow-x:auto}
+.muc a{flex:none;color:#B9BDCB;text-decoration:none;font-size:14px;padding:11px 10px;white-space:nowrap}
+.muc a:hover{color:#D9B66C}
+main{display:grid;gap:22px;padding:22px 0 60px}
+.phan{background:var(--the);border:1px solid var(--ke);border-radius:12px;padding:clamp(16px,2.6vw,26px);display:grid;gap:14px}
+.hoi{color:var(--phu);max-width:78ch;font-size:15px}
+.dau{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.kq{position:sticky;top:56px}
+@media(max-width:860px){.dau{grid-template-columns:minmax(0,1fr)}.kq{position:static;order:-1}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 8px;border-top:1px solid var(--ke);text-align:left;vertical-align:middle}
+thead th{border-top:0;font-weight:600;color:var(--phu);font-size:14px}
+td.s,th.s{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.nhom td{font-family:var(--de);color:var(--cham);font-size:15px;padding-top:14px;border-top:0}
+tr.tong td{font-weight:600}
+tr.lai td{font-weight:600;color:var(--tot)}
+.scroll{overflow-x:auto}
+input{font:16px/1.3 var(--chu);color:var(--ink);background:var(--bg);border:1px solid var(--ke);border-radius:7px;padding:8px 8px;width:100%;max-width:150px;text-align:right;font-variant-numeric:tabular-nums}
+input:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--dong);outline-offset:2px}
+input.b{border-color:color-mix(in srgb,var(--dong) 55%,transparent)}
+.tang{font-size:14px;color:var(--phu)}
+.tang.len{color:var(--tot)}.tang.xuong{color:var(--gach)}
+.don{color:var(--phu);font-size:13px;white-space:nowrap}
+.nut{font:500 15px var(--chu);min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ke);background:var(--the);color:var(--ink);cursor:pointer}
+.nut:hover{border-color:var(--dong)}
+.hang{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.o{background:var(--bg);border-radius:10px;padding:12px 14px;border-top:3px solid var(--cham)}
+.o.b{border-top-color:var(--dong)}
+.o small{display:block;color:var(--phu);font-size:14px}
+.o strong{display:block;font-family:var(--de);font-size:clamp(26px,3.6vw,38px);line-height:1.1;font-weight:600;white-space:nowrap}
+.o span{font-size:14px;color:var(--phu)}
+.gap{font-size:15px;color:var(--phu)}
+.gap b{color:var(--dong);font-family:var(--de);font-size:22px}
+.thac{display:grid;gap:7px;margin-top:4px}
+.dong{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6.2em;gap:10px;align-items:center;font-size:14px}
+.ray{position:relative;height:22px;background:var(--the2);border-radius:4px}
+.ray i{position:absolute;top:0;bottom:0;border-radius:4px}
+.dong .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chon{display:inline-flex;border:1px solid var(--ke);border-radius:8px;overflow:hidden}
+.chon button{font:500 14px var(--chu);min-height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.chon button[aria-pressed=true]{background:var(--dong-n);color:var(--ink)}
+.canh{background:var(--gach-n);border-radius:10px;padding:12px 14px;font-size:15px}
+.canh ul{margin:6px 0 0;padding-left:20px}
+.ghi{font-size:14px;color:var(--phu)}
+textarea{width:100%;min-height:110px;font:14px/1.45 ui-monospace,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--ke);border-radius:8px;padding:10px}
+.bao{font-size:14px;color:var(--tot);min-height:1.4em}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}input{max-width:110px;padding:7px 6px}.dong{grid-template-columns:7em minmax(0,1fr) 5.4em;font-size:13px}.so{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.ray i{transition:width .3s,left .3s}}
+</style>
+</head>
+<body>
+<header class="bia">
+  <div class="wrap">
+    <h1>Bảng 6 đòn bẩy lợi nhuận Trip Xin Chào</h1>
+    <p class="kl" id="ketluan">Đang tính…</p>
+    <p>Bộ số chốt ngày 09/12/2026 từ bài tập Eagle Camp Bước 1. Ô nào cũng gõ lại được; trang tự tính và tự nhớ trong trình duyệt này.</p>
+  </div>
+</header>
+<nav class="muc" aria-label="Mục lục"><div class="wrap">
+  <a href="#don-bay">6 đòn bẩy</a><a href="#ket-qua">Kết quả tháng và năm</a><a href="#tung-tour">Từng tour</a><a href="#ke-hoach">Kế hoạch 2027</a><a href="#luu">Lưu số</a>
+</div></nav>
+
+<main class="wrap">
+<section class="phan" id="don-bay">
+  <div class="dau">
+    <div>
+      <h2>Sáu đòn bẩy và chi phí</h2>
+      <p class="hoi" style="margin-top:6px">Cột A là kịch bản hiện tại, cột B là mục tiêu. Cột cuối cho biết mỗi đòn bẩy tăng bao nhiêu.</p>
+      <div class="scroll" style="margin-top:10px"><table>
+        <thead><tr><th>Đòn bẩy</th><th class="s">A – Hiện tại</th><th class="s">B – Mục tiêu</th><th class="s">Tăng</th></tr></thead>
+        <tbody id="vao"></tbody>
+      </table></div>
+      <div class="hang" style="margin-top:12px">
+        <button class="nut" type="button" id="goc">Về bộ số 09/12</button>
+        <button class="nut" type="button" id="tuTour">Lấy giá và hoa hồng bình quân từ bảng tour</button>
+      </div>
+    </div>
+    <aside class="kq" aria-live="polite">
+      <div class="so">
+        <div class="o"><small>A – lãi sau thuế mỗi tháng</small><strong id="laiA">–</strong><span id="khA">–</span></div>
+        <div class="o b"><small>B – lãi sau thuế mỗi tháng</small><strong id="laiB">–</strong><span id="khB">–</span></div>
+      </div>
+      <p class="gap" id="gap" style="margin-top:10px"></p>
+      <div class="hang" style="margin-top:14px;justify-content:space-between">
+        <h3>Tiền đi đâu mỗi tháng</h3>
+        <div class="chon" role="group" aria-label="Chọn kịch bản">
+          <button type="button" data-k="A" aria-pressed="false">A</button><button type="button" data-k="B" aria-pressed="true">B</button>
+        </div>
+      </div>
+      <div class="thac" id="thac"></div>
+      <p class="ghi" style="margin-top:8px">Thanh dài nhất là hoa hồng gồm VAT. Phần đỏ là khoản bị trừ, phần xanh là còn lại.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="phan" id="ket-qua">
+  <h2>Kết quả theo tháng và cả năm</h2>
+  <p class="hoi">Cách tính: lead × tỷ lệ chốt = số đơn; × khách mỗi đơn × số lần mua; trừ tỷ lệ huỷ = khách đi thật. Hoa hồng được hiểu là đã gồm VAT nên VAT = hoa hồng ÷ 11 (khi VAT 10%).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Chỉ tiêu</th><th class="s">A / tháng</th><th class="s">B / tháng</th><th class="s">A / năm</th><th class="s">B / năm</th></tr></thead>
+    <tbody id="bang"></tbody>
+  </table></div>
+</section>
+
+<section class="phan" id="tung-tour">
+  <h2>Từng tour: tour nào lãi nhất trên mỗi khách mới</h2>
+  <p class="hoi">Lãi đóng góp mỗi khách = hoa hồng chưa VAT − quảng cáo để có một khách − chăm sóc. Chưa trừ chi phí cố định và thuế. Quảng cáo mỗi khách lấy theo tài liệu 09/12; khi có số đo thật, chị sửa lại.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Tour</th><th class="s">Giá / khách</th><th class="s">Hoa hồng / khách</th><th class="s">% hoa hồng</th><th class="s">Tỷ trọng khách</th><th class="s">Quảng cáo / khách</th><th class="s">Lãi đóng góp / khách</th></tr></thead>
+    <tbody id="tour"></tbody>
+  </table></div>
+  <p class="ghi" id="tourGhi"></p>
+</section>
+
+<section class="phan" id="ke-hoach">
+  <h2>Kế hoạch 2027 theo quý</h2>
+  <p class="hoi">Số mỗi quý là số bình quân một tháng trong quý đó. Giá tour, số lần mua và tỷ lệ hoa hồng giữ như kịch bản A để không dựa vào giả định chưa kiểm chứng.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Một tháng trong quý</th><th class="s">Q1</th><th class="s">Q2</th><th class="s">Q3</th><th class="s">Q4</th></tr></thead>
+    <tbody id="quyVao"></tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Kết quả cả quý</th><th class="s">Q1</th><th class="s">Q2</th><th class="s">Q3</th><th class="s">Q4</th><th class="s">Cả năm</th></tr></thead>
+    <tbody id="quyRa"></tbody>
+  </table></div>
+  <div class="canh">
+    <strong>Chưa nằm trong lãi lỗ trên:</strong> chi phí các chương trình ở Bước 10–14 của bài tập. Theo bản nháp hiện tại: Trip Club khoảng 846 triệu, giới thiệu khách 897 triệu, quà bất ngờ 120 triệu, PR 300 triệu, pháp lý 18–31 triệu mỗi năm. Gõ tổng chị định chi vào ô dưới để xem lãi còn lại.
+    <div class="hang" style="margin-top:8px"><label for="khac">Chi phí chương trình khác cả năm (triệu đ)</label><input id="khac" type="number" inputmode="decimal" step="any" min="0" value="0"></div>
+    <p style="margin-top:6px" id="khacKq"></p>
+  </div>
+</section>
+
+<section class="phan" id="luu">
+  <h2>Lưu và chuyển bộ số</h2>
+  <p class="hoi">Trang tự nhớ số trong trình duyệt này. Để gửi cho người khác hoặc cho Claude, bấm Chép bộ số rồi dán vào tin nhắn. Muốn nạp lại, dán bộ số vào ô dưới và bấm Nạp.</p>
+  <div class="hang"><button class="nut" type="button" id="chep">Chép bộ số</button><button class="nut" type="button" id="nap">Nạp bộ số đã dán</button></div>
+  <label for="dan" class="ghi">Ô dán bộ số</label>
+  <textarea id="dan" spellcheck="false"></textarea>
+  <p class="bao" id="bao" role="status"></p>
+</section>
+</main>
+
+<script>
+{
+const KEY='txc-6-don-bay-v1';
+const GOC={
+ A:{lead:1000,chot:6,khach:2,gia:4412500,lan:1.1,hh:10.23,cpl:17000,huy:8,vat:10,cs:20000,cd:15,thue:20},
+ B:{lead:1200,chot:9,khach:2.5,gia:5295000,lan:1.32,hh:11.253,cpl:17000,huy:8,vat:10,cs:20000,cd:15,thue:20},
+ tour:[
+  {ten:'Sa Pa',gia:3500000,hh:400000,tt:75,qc:135870},
+  {ten:'Châu Hồng Hà 3N2Đ',gia:2990000,hh:450000,tt:10,qc:166667},
+  {ten:'Côn Minh – Kiệu Tử 4N3Đ',gia:6990000,hh:550000,tt:5,qc:324675},
+  {ten:'Đại Lý – Côn Minh 4N',gia:6990000,hh:700000,tt:5,qc:324675},
+  {ten:'Lệ Giang – Côn Minh 5N',gia:14990000,hh:850000,tt:3,qc:568182},
+  {ten:'Shangri-La 6N',gia:16990000,hh:920000,tt:2,qc:710227}],
+ quy:{lead:[1400,2300,3200,4200],chot:[6.5,7.5,8.5,9],khach:[2.1,2.2,2.3,2.5],cd:[20,30,45,60]},
+ khac:0,xem:'B'
+};
+const DB=[
+ {n:'Sáu đòn bẩy'},
+ {k:'lead',t:'1. Lead mỗi tháng',d:'lead',st:1},
+ {k:'chot',t:'2. Tỷ lệ chốt đơn',d:'%',st:.1},
+ {k:'khach',t:'3. Khách mỗi đơn',d:'khách',st:.1},
+ {k:'gia',t:'4. Giá tour bình quân',d:'đ/khách',st:1000},
+ {k:'lan',t:'5. Số lần mua',d:'lần',st:.01},
+ {k:'hh',t:'6. Tỷ lệ hoa hồng',d:'% giá tour',st:.01},
+ {n:'Chi phí'},
+ {k:'cpl',t:'Quảng cáo mỗi lead',d:'đ',st:500,nguoc:1},
+ {k:'huy',t:'Huỷ, trượt visa',d:'%',st:.5,nguoc:1},
+ {k:'vat',t:'VAT trên hoa hồng',d:'%',st:1,nguoc:1},
+ {k:'cs',t:'Chăm sóc mỗi khách',d:'đ',st:1000,nguoc:1},
+ {k:'cd',t:'Chi phí cố định',d:'triệu đ/tháng',st:1,nguoc:1},
+ {k:'thue',t:'Thuế TNDN giả định',d:'%',st:1,nguoc:1}
+];
+let S=structuredClone(GOC);
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.A&&x.B)S=Object.assign(structuredClone(GOC),x)}catch(e){}
+const luu=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const nf=(v,d=0)=>Number.isFinite(v)?v.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:0}):'–';
+const tr=v=>nf(v/1e6,2)+' tr';
+const ty=v=>Math.abs(v)>=1e9?nf(v/1e9,2)+' tỷ':tr(v);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function tinh(p){
+ const don=p.lead*p.chot/100;
+ const khachDi=don*p.khach*p.lan*(1-p.huy/100);
+ const gmv=khachDi*p.gia;
+ const hhVat=gmv*p.hh/100;
+ const vat=hhVat*p.vat/(100+p.vat);
+ const dt=hhVat-vat;
+ const qc=p.lead*p.cpl;
+ const cs=khachDi*p.cs;
+ const dg=dt-qc-cs;
+ const cd=p.cd*1e6;
+ const ltt=dg-cd;
+ const thue=ltt>0?ltt*p.thue/100:0;
+ const lst=ltt-thue;
+ const dgLead=p.lead?dg/p.lead:0;
+ const hoaVon=dgLead>0?cd/dgLead:Infinity;
+ return {don,khachDi,gmv,hhVat,vat,dt,qc,cs,dg,cd,ltt,thue,lst,hoaVon,hhKhach:khachDi?hhVat/khachDi:0,qcKhach:khachDi?qc/khachDi:0,bien:dt?lst/dt:0};
+}
+
+function veVao(){
+ $('vao').innerHTML=DB.map(r=>r.n?`<tr class="nhom"><td colspan="4">${r.n}</td></tr>`:
+ `<tr><td>${r.t}<br><span class="don">${r.d}</span></td>`+
+ ['A','B'].map(k=>`<td class="s"><input id="${k}-${r.k}" class="${k==='B'?'b':''}" type="number" inputmode="decimal" step="${r.st}" value="${S[k][r.k]}" aria-label="${esc(r.t)} kịch bản ${k}"></td>`).join('')+
+ `<td class="s"><span class="tang" id="t-${r.k}"></span></td></tr>`).join('');
+}
+function veTang(){
+ DB.forEach(r=>{if(r.n)return;const a=S.A[r.k],b=S.B[r.k],el=$('t-'+r.k);
+  if(!a){el.textContent='–';el.className='tang';return}
+  const p=(b/a-1)*100;el.textContent=(p>0?'+':'')+nf(p,1)+'%';
+  const tot=r.nguoc?p<0:p>0;el.className='tang'+(Math.abs(p)<.05?'':tot?' len':' xuong');});
+}
+function veThac(r){
+ const max=Math.max(r.hhVat,1);
+ const rows=[['Hoa hồng gồm VAT',0,r.hhVat,'var(--cham)'],['− VAT',r.hhVat-r.vat,r.vat,'var(--gach)'],['− Quảng cáo',r.dt-r.qc,r.qc,'var(--gach)'],['− Chăm sóc',r.dt-r.qc-r.cs,r.cs,'var(--gach)'],['− Cố định',Math.max(r.ltt,0),r.cd,'var(--gach)'],['− Thuế',Math.max(r.lst,0),r.thue,'var(--gach)'],['Lãi sau thuế',0,r.lst,r.lst>=0?'var(--tot)':'var(--gach)']];
+ $('thac').innerHTML=rows.map(([t,x,w,c])=>{const L=Math.max(0,Math.min(100,x/max*100)),W=Math.max(.6,Math.min(100-L,Math.abs(w)/max*100));
+  return `<div class="dong"><span>${t}</span><div class="ray"><i style="left:${L}%;width:${W}%;background:${c}"></i></div><span class="v">${tr(t.startsWith('−')?-w:w)}</span></div>`}).join('');
+}
+function veBang(a,b){
+ const R=[['Đơn đặt',x=>nf(x.don,1),x=>nf(x.don*12,0)],['Khách đi thật',x=>nf(x.khachDi,1),x=>nf(x.khachDi*12,0)],['Tổng giá trị tour (GMV)',x=>tr(x.gmv),x=>ty(x.gmv*12)],['Hoa hồng gồm VAT',x=>tr(x.hhVat),x=>ty(x.hhVat*12)],['VAT',x=>tr(x.vat),x=>ty(x.vat*12)],['Doanh thu hoa hồng chưa VAT',x=>tr(x.dt),x=>ty(x.dt*12),'tong'],['Quảng cáo',x=>tr(x.qc),x=>ty(x.qc*12)],['Chăm sóc khách',x=>tr(x.cs),x=>ty(x.cs*12)],['Lãi đóng góp',x=>tr(x.dg),x=>ty(x.dg*12),'tong'],['Chi phí cố định',x=>tr(x.cd),x=>ty(x.cd*12)],['Lợi nhuận trước thuế',x=>tr(x.ltt),x=>ty(x.ltt*12),'tong'],['Thuế TNDN',x=>tr(x.thue),x=>ty(x.thue*12)],['Lợi nhuận sau thuế',x=>tr(x.lst),x=>ty(x.lst*12),'lai'],['Hoa hồng mỗi khách',x=>nf(x.hhKhach)+' đ',()=>''],['Quảng cáo mỗi khách đi thật',x=>nf(x.qcKhach)+' đ',()=>''],['Lead hoà vốn mỗi tháng',x=>Number.isFinite(x.hoaVon)?nf(Math.ceil(x.hoaVon)):'không hoà vốn',()=>''],['Biên lãi sau thuế trên doanh thu chưa VAT',x=>nf(x.bien*100,1)+'%',()=>'']];
+ $('bang').innerHTML=R.map(([t,f,g,c])=>`<tr class="${c||''}"><td>${t}</td><td class="s">${f(a)}</td><td class="s">${f(b)}</td><td class="s">${g(a)}</td><td class="s">${g(b)}</td></tr>`).join('');
+}
+function veTour(){
+ const p=S.B,v=p.vat;let g=0,h=0,tt=0;
+ const rows=S.tour.map((t,i)=>{const pct=t.gia?t.hh/t.gia*100:0;const dg=t.hh*100/(100+v)-t.qc-p.cs;g+=t.gia*t.tt;h+=t.hh*t.tt;tt+=t.tt;return {t,i,pct,dg}});
+ const best=rows.reduce((m,r)=>r.dg>m.dg?r:m,rows[0]);
+ $('tour').innerHTML=rows.map(({t,i,pct,dg})=>`<tr><td>${esc(t.ten)}</td>`+
+ ['gia','hh'].map(k=>`<td class="s"><input data-t="${i}" data-k="${k}" type="number" inputmode="decimal" step="1000" value="${t[k]}" aria-label="${k==='gia'?'Giá':'Hoa hồng'} ${esc(t.ten)}"></td>`).join('')+
+ `<td class="s">${nf(pct,2)}%</td><td class="s"><input data-t="${i}" data-k="tt" type="number" inputmode="decimal" step="1" value="${t.tt}" aria-label="Tỷ trọng ${esc(t.ten)}" style="max-width:80px"></td>`+
+ `<td class="s"><input data-t="${i}" data-k="qc" type="number" inputmode="decimal" step="1000" value="${t.qc}" aria-label="Quảng cáo mỗi khách ${esc(t.ten)}"></td><td class="s"${dg===best.dg?' style="color:var(--tot);font-weight:600"':''}>${nf(dg)} đ</td></tr>`).join('')+
+ `<tr class="tong"><td>Bình quân theo tỷ trọng</td><td class="s">${tt?nf(g/tt):'–'} đ</td><td class="s">${tt?nf(h/tt):'–'} đ</td><td class="s">${g?nf(h/g*100,2):'–'}%</td><td class="s">${nf(tt)}%</td><td></td><td></td></tr>`;
+ $('tourGhi').textContent=(tt!==100?'Tỷ trọng đang cộng thành '+nf(tt)+'%, chưa đủ 100%. ':'')+'Tour lãi nhất trên mỗi khách mới: '+best.t.ten+'. Tour giá cao chưa chắc lãi cao, vì tốn nhiều quảng cáo hơn để có một khách.';
+ return {gia:tt?g/tt:0,hh:g?h/g*100:0};
+}
+function veQuy(){
+ const q=S.quy;
+ const V=[['lead','Lead mỗi tháng',1],['chot','Tỷ lệ chốt (%)',.1],['khach','Khách mỗi đơn',.1],['cd','Chi phí cố định (triệu đ/tháng)',1]];
+ $('quyVao').innerHTML=V.map(([k,t,st])=>`<tr><td>${t}</td>`+q[k].map((v,i)=>`<td class="s"><input data-q="${k}" data-i="${i}" type="number" inputmode="decimal" step="${st}" value="${v}" aria-label="${t} quý ${i+1}"></td>`).join('')+'</tr>').join('');
+}
+function veQuyRa(){
+ const q=S.quy,rs=[0,1,2,3].map(i=>tinh({...S.A,lan:1,lead:q.lead[i],chot:q.chot[i],khach:q.khach[i],cd:q.cd[i]}));
+ const sum=k=>rs.reduce((s,r)=>s+r[k]*3,0);
+ const R=[['Lead',r=>nf(r.lead??0),'lead'],['Khách đi thật','khachDi',0],['Tổng giá trị tour','gmv',1],['Doanh thu hoa hồng chưa VAT','dt',1],['Quảng cáo','qc',1],['Chi phí cố định','cd',1],['Lợi nhuận sau thuế','lst',1]];
+ const leadQ=i=>q.lead[i]*3;
+ $('quyRa').innerHTML=R.map(([t,k,m],j)=>{
+  if(j===0)return `<tr><td>${t}</td>${q.lead.map((v,i)=>`<td class="s">${nf(leadQ(i))}</td>`).join('')}<td class="s">${nf(q.lead.reduce((s,v)=>s+v*3,0))}</td></tr>`;
+  const f=v=>m?ty(v):nf(v);
+  return `<tr class="${k==='lst'?'lai':''}"><td>${t}</td>${rs.map(r=>`<td class="s">${f(r[k]*3)}</td>`).join('')}<td class="s">${f(sum(k))}</td></tr>`}).join('');
+ const lst=sum('lst'),ltt=sum('ltt'),k=(+S.khac||0)*1e6;
+ const sau=(ltt-k)>0?(ltt-k)*(1-S.A.thue/100):(ltt-k);
+ $('khacKq').innerHTML=k?`Lãi sau thuế cả năm còn <b>${ty(sau)}</b> (trước đây ${ty(lst)}).`:`Lãi sau thuế cả năm hiện là <b>${ty(lst)}</b>, chưa trừ chi phí chương trình nào.`;
+ return {gmv:sum('gmv'),lst};
+}
+function ve(){
+ const a=tinh(S.A),b=tinh(S.B);
+ $('laiA').textContent=tr(a.lst);$('laiB').textContent=tr(b.lst);
+ $('khA').textContent=nf(a.khachDi,0)+' khách đi · '+ty(a.lst*12)+'/năm';
+ $('khB').textContent=nf(b.khachDi,0)+' khách đi · '+ty(b.lst*12)+'/năm';
+ const x=a.lst>0?b.lst/a.lst:NaN;
+ $('gap').innerHTML=Number.isFinite(x)?`Mục tiêu B lãi gấp <b>${nf(x,2)} lần</b> A, trong khi quảng cáo chỉ tăng ${nf(a.qc?b.qc/a.qc:0,2)} lần.`:'Kịch bản A đang lỗ, nên chưa so được số lần.';
+ veThac(S.xem==='A'?a:b);veBang(a,b);veTang();veTour();const y=veQuyRa();
+ $('ketluan').innerHTML=`Kế hoạch 2027 theo quý: tổng giá trị tour <b>${ty(y.gmv)}</b>, lãi sau thuế <b>${ty(y.lst)}</b>. Kịch bản B mỗi tháng lãi <b>${tr(b.lst)}</b>.`;
+ luu();
+}
+function napVao(){veVao();veQuy();
+ document.querySelectorAll('.chon button').forEach(bt=>bt.setAttribute('aria-pressed',String(bt.dataset.k===S.xem)));ve();}
+
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName!=='INPUT')return;const v=parseFloat(t.value);if(!Number.isFinite(v))return;
+ if(t.id==='khac'){S.khac=v;ve();return}
+ const m=t.id.match(/^([AB])-(\w+)$/);if(m){S[m[1]][m[2]]=v;ve();return}
+ if(t.dataset.t!==undefined){S.tour[+t.dataset.t][t.dataset.k]=v;ve();return}
+ if(t.dataset.q){S.quy[t.dataset.q][+t.dataset.i]=v;ve();}
+});
+document.querySelectorAll('.chon button').forEach(bt=>bt.addEventListener('click',()=>{S.xem=bt.dataset.k;document.querySelectorAll('.chon button').forEach(o=>o.setAttribute('aria-pressed',String(o===bt)));ve();}));
+$('goc').addEventListener('click',()=>{S=structuredClone(GOC);$('khac').value=0;napVao();$('bao').textContent='Đã về bộ số 09/12/2026.';});
+$('tuTour').addEventListener('click',()=>{const r=veTour();S.A.gia=Math.round(r.gia);S.A.hh=Math.round(r.hh*1000)/1000;napVao();$('bao').textContent='Đã lấy giá và tỷ lệ hoa hồng bình quân từ bảng tour vào cột A.';});
+$('chep').addEventListener('click',async()=>{const t=JSON.stringify(S);$('dan').value=t;try{await navigator.clipboard.writeText(t);$('bao').textContent='Đã chép bộ số. Dán vào tin nhắn là xong.'}catch(e){$('bao').textContent='Trình duyệt chặn chép tự động. Bộ số đã hiện trong ô dưới, chị bôi đen rồi chép tay.'}});
+$('nap').addEventListener('click',()=>{try{const x=JSON.parse($('dan').value);if(!x.A||!x.B)throw 0;S=Object.assign(structuredClone(GOC),x);$('khac').value=S.khac||0;napVao();$('bao').textContent='Đã nạp bộ số.'}catch(e){$('bao').textContent='Bộ số dán vào không đọc được. Chị kiểm tra đã chép đủ chưa.'}});
+$('khac').value=S.khac||0;
+napVao();
+}
+</script>
+</body>
+</html>
