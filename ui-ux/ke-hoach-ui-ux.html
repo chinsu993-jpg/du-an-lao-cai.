@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kế hoạch UI/UX và điểm chạm Trip Travel</title>
+<meta name="claude:search" content="Kế hoạch giao diện và trải nghiệm cho website một công ty du lịch: sơ đồ trang, 14 màn hình khách đi qua có bản phác bấm xem được, nút bấm chính, thông tin thu của khách, nỗi lo phải trả lời, con số cần đo, quy tắc câu chữ và thứ tự làm theo quý. Tông xanh đậm, xanh rừng và vàng lúa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F7F3EA,#0B1630);--the:light-dark(#FFFFFF,#14213F);--the2:light-dark(#EEE8DA,#1C2B50);
+--ink:light-dark(#13254D,#EDE7DA);--phu:light-dark(#4C5568,#B5BCCB);--ke:light-dark(rgba(19,37,77,.16),rgba(237,231,218,.18));
+--xanh:light-dark(#176B50,#6FCB9F);--xanh-n:light-dark(#E3F0EA,#173A2E);
+--vang:light-dark(#7A5A12,#DDB877);--vang-n:light-dark(#F6EBD0,#3A3220);--vang-v:#DDB877;
+--do:light-dark(#A8432B,#E58A70);--do-n:light-dark(#F8E8E2,#3B2320);--dam:#13254D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{margin:0;line-height:1.2;letter-spacing:-.015em;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(28px,4.4vw,42px)}h2{font-size:clamp(22px,2.8vw,28px)}h3{font-size:17px}h4{font-size:13px;color:var(--phu);font-weight:600;letter-spacing:.02em}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.bia{background:var(--dam);color:#fff;padding:28px 0 22px}
+.bia .wrap{display:grid;gap:10px}
+.bia p{color:#C9D0E0;max-width:74ch}
+.bia b{color:var(--vang-v)}
+.muc{position:sticky;top:0;z-index:5;background:var(--dam);border-top:1px solid rgba(255,255,255,.1)}
+.muc .wrap{display:flex;gap:2px;overflow-x:auto}
+.muc a{flex:none;color:#C9D0E0;text-decoration:none;font-size:14px;padding:11px 10px;white-space:nowrap}
+.muc a:hover{color:var(--vang-v)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--vang-v);outline-offset:2px}
+main{display:grid;gap:22px;padding:22px 0 64px}
+.phan{background:var(--the);border:1px solid var(--ke);border-radius:14px;padding:clamp(16px,2.6vw,28px);display:grid;gap:14px}
+.dan{color:var(--phu);max-width:78ch;font-size:15px}
+.nhan-dx{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--vang-n);color:var(--vang);border:1px solid var(--vang);white-space:nowrap;vertical-align:middle}
+.nhan-g{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--xanh-n);color:var(--xanh);border:1px solid var(--xanh);white-space:nowrap;vertical-align:middle}
+.chu-giai{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px}
+.thoat{font-size:14px;color:var(--phu);border-left:3px solid var(--vang-v);padding:2px 10px}
+.chu-y{background:var(--vang-n);border-radius:10px;padding:12px 14px;font-size:15px}
+.chu-y ul{margin:6px 0 0;padding-left:20px}
+.bon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.bon{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.bon{grid-template-columns:minmax(0,1fr)}}
+.o{background:var(--the2);border-radius:10px;padding:12px;display:grid;gap:4px;align-content:start;border-top:3px solid var(--xanh)}
+.o p{font-size:14px;color:var(--phu)}
+/* sơ đồ trang */
+.cay{display:grid;gap:10px}
+.goc{background:var(--dam);color:#fff;border-radius:10px;padding:10px 14px;font-weight:700;justify-self:start}
+.goc small{display:block;font-weight:400;color:#C9D0E0;font-size:13px}
+.nhanh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.nhanh{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.nhanh{grid-template-columns:minmax(0,1fr)}}
+.nh{border:1px solid var(--ke);border-radius:10px;padding:10px 12px;display:grid;gap:6px;align-content:start;background:var(--bg)}
+.nh.q1{border-color:var(--xanh);border-width:2px}
+.nh code{font:600 13px ui-monospace,Menlo,monospace;color:var(--xanh)}
+.nh ul{margin:0;padding-left:18px;font-size:14px;color:var(--phu)}
+.nh ul b{color:var(--ink);font-weight:600}
+.q{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--the2);white-space:nowrap}
+/* màn hình */
+.chon{display:flex;flex-wrap:wrap;gap:6px}
+.chon button{font:500 14px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--ke);background:var(--bg);color:var(--ink);cursor:pointer;text-align:left;display:flex;gap:8px;align-items:center}
+.chon button i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--the2);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.chon button:hover{border-color:var(--xanh)}
+.chon button[aria-pressed=true]{background:var(--xanh-n);border-color:var(--xanh);border-width:2.5px}
+.chon button[aria-pressed=true] i{background:var(--xanh);color:light-dark(#fff,#0B1630)}
+@media(max-width:640px){.chon{display:grid;grid-template-columns:1fr 1fr}.chon button{font-size:13px;padding:4px 8px;line-height:1.25}}
+.mh{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:820px){.mh{grid-template-columns:minmax(0,1fr)}}
+.may{width:100%;max-width:300px;margin:0 auto;border:8px solid var(--dam);border-radius:28px;background:#FBF8F1;color:#13254D;overflow:hidden;font-size:13px;line-height:1.35}
+.may .k{padding:8px 12px;display:grid;gap:4px}
+.may .top{background:#13254D;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:9px 12px;font-weight:700;font-size:13px}
+.may .top span{font-weight:500;font-size:11px;color:#DDB877}
+.may .hero{background:linear-gradient(160deg,#13254D,#176B50);color:#fff;padding:22px 12px;display:grid;gap:4px}
+.may .hero b{font-size:17px;line-height:1.2}
+.may .hero small{color:#D7DEEA}
+.may .hh{font-weight:700;font-size:14px;padding:8px 12px 0}
+.may .pp{color:#4C5568;padding:0 12px}
+.may .btn{margin:6px 12px;background:#176B50;color:#fff;border-radius:8px;padding:10px;text-align:center;font-weight:600}
+.may .btn2{margin:6px 12px;border:1.5px solid #13254D;border-radius:8px;padding:9px;text-align:center;font-weight:600}
+.may .in{margin:4px 12px;border:1px solid #B9BFCB;border-radius:7px;padding:8px 10px;color:#6A7284;background:#fff}
+.may .chk{margin:2px 12px;display:flex;gap:7px;color:#4C5568;font-size:12px}
+.may .chk::before{content:"";width:14px;height:14px;border:1.5px solid #13254D;border-radius:3px;flex:none;margin-top:1px}
+.may .row{margin:0 12px;display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid #E3DDCF}
+.may .row span:last-child{font-weight:600;text-align:right}
+.may .grid{margin:4px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.may .grid span{background:#EEE8DA;border-radius:7px;padding:8px 4px;text-align:center;font-size:11px;font-weight:600}
+.may .card{margin:4px 12px;border:1px solid #D8D2C3;border-radius:9px;padding:8px 10px;background:#fff;display:grid;gap:1px}
+.may .card small{color:#4C5568}
+.may .tin{margin:6px 12px;background:#F6EBD0;border-radius:8px;padding:8px 10px;font-size:12px;color:#5E4710}
+.may .img{margin:4px 12px;height:66px;border-radius:9px;background:repeating-linear-gradient(135deg,#E3DDCF 0 8px,#EEE8DA 8px 16px);display:grid;place-items:center;color:#6A7284;font-size:11px}
+.may .bar{margin:4px 12px;display:grid;gap:3px;font-size:12px}
+.may .bar i{display:block;height:8px;border-radius:99px;background:#E3DDCF;overflow:hidden}
+.may .bar i::before{content:"";display:block;height:100%;width:var(--w);background:#DDB877}
+.may .dx{outline:1.5px dashed #B98A1E;outline-offset:1px}
+.may .cuoi{height:10px}
+.tt{display:grid;gap:12px}
+.tt dl{margin:0;display:grid;grid-template-columns:132px minmax(0,1fr);gap:8px 12px;font-size:15px}
+.tt dt{color:var(--phu);font-size:13px;font-weight:600;padding-top:2px}
+.tt dd{margin:0}
+.tt ul{margin:0;padding-left:18px}
+@media(max-width:520px){.tt dl{grid-template-columns:minmax(0,1fr);gap:2px 0}.tt dd{margin-bottom:8px}}
+.dieu-huong{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dieu-huong button{font:500 14px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ke);background:var(--the);color:var(--ink);cursor:pointer}
+.bang{overflow-x:auto}
+.dc{width:100%;border-collapse:collapse;font-size:14px}
+.dc th,.dc td{padding:8px;border-top:1px solid var(--ke);vertical-align:top;text-align:left}
+.dc thead th{border-top:0;color:var(--phu);font-weight:600;font-size:13px}
+.dc td:first-child{font-weight:700}
+@media(max-width:820px){
+ .dc thead{display:none}
+ .dc tr{display:block;border-top:2px solid var(--ke);padding:8px 0}
+ .dc td{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;border:0;padding:3px 0}
+ .dc td::before{content:attr(data-l);color:var(--phu);font-size:12px;font-weight:600}
+ .dc td:first-child{display:block;font-size:15px}
+ .dc td:first-child::before{display:none}
+}
+.mau{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+@media(max-width:820px){.mau{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.m{border-radius:10px;overflow:hidden;border:1px solid var(--ke);font-size:13px}
+.m i{display:block;height:44px}
+.m span{display:block;padding:6px 8px}
+.m small{display:block;color:var(--phu)}
+.hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.hai{grid-template-columns:minmax(0,1fr)}}
+.ds{margin:0;padding:0;list-style:none;display:grid}
+.ds li{padding:7px 0;border-top:1px solid var(--ke);font-size:14px;display:grid;grid-template-columns:20px minmax(0,1fr);gap:6px}
+.ds li:first-child{border-top:0}
+.ds.nen li::before{content:"✓";color:var(--xanh);font-weight:700}
+.ds.cam li::before{content:"✕";color:var(--do);font-weight:700}
+.quy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:900px){.quy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.quy{grid-template-columns:minmax(0,1fr)}}
+.qy{background:var(--the2);border-radius:10px;padding:12px;display:grid;gap:6px;align-content:start;border-top:4px solid var(--xanh)}
+.qy ul{margin:0;padding-left:18px;font-size:14px}
+.qy:first-child{border-top-color:var(--vang-v)}
+</style>
+</head>
+<body>
+<header class="bia"><div class="wrap">
+  <h1>Kế hoạch UI/UX và điểm chạm Trip Travel</h1>
+  <p>Khách sẽ nhìn thấy màn hình nào, bấm nút gì, mình xin thông tin gì và đo con số nào, ở từng chặng của sơ đồ luồng. Dựng từ Bước 02, 03, 04, 06, 07 (khách hàng, giá trị, nhận diện) và Bước 08 đến 14 (luồng, Trip Club, giới thiệu, chăm sóc). <b>Làm Trip Travel trước.</b></p>
+  <p class="chu-giai" style="color:#C9D0E0"><span><span class="nhan-g">tệp gốc</span> có trong 14 tệp.</span><span><span class="nhan-dx">em đề xuất</span> 14 tệp chưa quy định, em bổ sung, chị duyệt.</span><span>Trong bản phác, khối viền đứt là khối em đề xuất.</span></p>
+</div></header>
+<nav class="muc" aria-label="Mục lục"><div class="wrap">
+  <a href="#nguyen-tac">Nguyên tắc</a><a href="#so-do-trang">Sơ đồ trang</a><a href="#man-hinh">14 màn hình</a><a href="#noi-lo">Nỗi lo phải trả lời</a><a href="#nut">Nút bấm</a><a href="#cau-chu">Câu chữ</a><a href="#mau-chu">Màu và chữ</a><a href="#do">Đo trên web</a><a href="#lo-trinh">Thứ tự làm</a><a href="#quyet">Việc cần chị quyết</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="phan" id="nguyen-tac">
+  <h2>Bốn nguyên tắc cho mọi màn hình</h2>
+  <p class="dan">Người dùng chính của Trip Travel là <strong>người đứng ra tổ chức chuyến đi</strong> cho gia đình, cặp đôi, nhóm bạn. Họ sợ mất tiền, sợ người thân thất vọng và không có thời gian. Mỗi màn hình phải làm họ yên tâm hơn màn hình trước.</p>
+  <div class="bon">
+    <div class="o"><h3>Một thương hiệu, một tài khoản</h3><p>Sáu dịch vụ nằm trong tripxinchao.com, dùng chung tài khoản, Trip Passport và Trip Club. Không làm ứng dụng riêng ở giai đoạn đầu.</p></div>
+    <div class="o"><h3>Niềm tin trước, bán sau</h3><p>Trang nào có giá thì phải có: ai tổ chức tour, giá gồm gì và không gồm gì, điều kiện đổi huỷ, gặp việc thì gọi ai.</p></div>
+    <div class="o"><h3>Việt trước, sẵn sàng tiếng Anh</h3><p>Một hạ tầng, hai ngôn ngữ. Tour Sa Pa có đủ Việt và Anh; tour Trung Quốc ưu tiên tiếng Việt.</p></div>
+    <div class="o"><h3>Nói điều làm được</h3><p>Không ghi "hỗ trợ 24/7", "an toàn tuyệt đối", "rẻ nhất". Không giá gạch ngang ảo, không đánh giá giả, không đếm ngược giả.</p></div>
+  </div>
+</section>
+
+<section class="phan" id="so-do-trang">
+  <h2>Sơ đồ trang của tripxinchao.com</h2>
+  <p class="dan">Chín đường dẫn chính lấy từ Bước 14. Ô viền xanh đậm là phần phải xong trong quý 1 để bán được tour. Trang con bên trong mỗi nhánh là em đề xuất, vì tệp gốc chỉ phác trang chủ.</p>
+  <div class="cay">
+    <div class="goc">tripxinchao.com · Trang chủ<small>hai cửa: đi du lịch, mua đặc sản · sáu dịch vụ bên dưới · nút đổi VI / EN</small></div>
+    <div class="nhanh">
+      <div class="nh q1"><span><code>/travel</code> <span class="q">Quý 1</span></span><strong>Trip Travel</strong><ul><li><b>Danh mục tour</b>: Sa Pa, Hà Khẩu, Vân Nam</li><li><b>Trang tour</b>: mỗi tour một trang</li><li><b>Xin giữ chỗ</b> và trang xác nhận</li></ul></div>
+      <div class="nh q1"><span><code>/explore</code> <span class="q">Quý 1</span></span><strong>Trip Explore</strong><ul><li><b>Cẩm nang</b> Sa Pa, Hà Khẩu, Vân Nam</li><li><b>Biểu mẫu nhận quà</b> và trang cảm ơn</li><li><b>Trip Planner</b>: lịch trình sơ bộ</li><li>Máy tính ngân sách</li></ul></div>
+      <div class="nh q1"><span><code>/club</code> <span class="q">Quý 1 bản gọn</span></span><strong>Trip Club và tài khoản</strong><ul><li><b>Đăng ký, đăng nhập</b></li><li><b>Chuyến của tôi</b> (Trip Passport, quý 2)</li><li>Thẻ hạng, điểm, voucher</li><li>Giới thiệu bạn</li><li>Trip Care: gửi và theo dõi phản ánh</li></ul></div>
+      <div class="nh"><span><code>/local</code> <span class="q">Mở sau</span></span><strong>Trip Local</strong><ul><li>Đặc sản, sản phẩm OCOP</li><li>Tra cứu nguồn gốc</li></ul></div>
+      <div class="nh"><span><code>/stay</code> <code>/food</code> <code>/bike</code> <code>/car</code> <span class="q">Mở sau</span></span><strong>Bốn dịch vụ tại điểm đến</strong><ul><li>Tìm phòng, bản đồ ẩm thực, thuê xe, đưa đón</li><li>Mã QR tại khách sạn, nhà hàng (quý 3)</li></ul></div>
+      <div class="nh"><span><code>/partner</code> <span class="q">Mở sau</span></span><strong>Trip Partner</strong><ul><li>Đối tác, cộng tác viên</li><li>Bảng theo dõi hoa hồng</li></ul></div>
+      <div class="nh q1"><span><code>/ve-chung-toi</code> <span class="nhan-dx">em đề xuất</span></span><strong>Trang niềm tin</strong><ul><li><b>Công ty là ai</b>: pháp nhân, mã số thuế, địa chỉ</li><li><b>Hồ sơ đối tác lữ hành</b></li><li><b>Chính sách</b>: đổi huỷ, thanh toán, dữ liệu cá nhân</li></ul></div>
+      <div class="nh q1"><span><code>/lien-he</code> <span class="nhan-dx">em đề xuất</span></span><strong>Liên hệ</strong><ul><li>Zalo, điện thoại, giờ làm việc</li><li>Tin trả lời tự động ngoài giờ</li></ul></div>
+      <div class="nh"><span><code>/en/…</code> <span class="q">Quý 2</span></span><strong>Bản tiếng Anh</strong><ul><li>Trang chủ, tour Sa Pa, cẩm nang Sa Pa</li><li>Nút "Plan Your Sapa Trip"</li></ul></div>
+    </div>
+  </div>
+  <p class="thoat">Đường dẫn giới thiệu có dạng <code>tripxinchao.com/travel?ref=TXC000128</code>: một mã, dùng được cho nhiều trang. Dùng thư mục con (/travel), không tách tên miền con, để cả sáu dịch vụ cộng điểm tìm kiếm cho một tên miền.</p>
+</section>
+
+<section class="phan" id="man-hinh">
+  <h2>14 màn hình khách đi qua: bấm để xem bản phác</h2>
+  <p class="dan">Thứ tự đi theo 11 chặng của sơ đồ luồng. Bản phác vẽ trên khung điện thoại vì khách đến chủ yếu từ Facebook, TikTok, Zalo; máy tính dùng cùng nội dung, bố cục rộng hơn.</p>
+  <div class="chon" id="chon" role="group" aria-label="Chọn màn hình"></div>
+  <div class="mh" aria-live="polite">
+    <div class="may" id="may"></div>
+    <div class="tt" id="tt"></div>
+  </div>
+  <div class="dieu-huong"><button type="button" id="truoc">← Màn hình trước</button><button type="button" id="sau">Màn hình sau →</button></div>
+</section>
+
+<section class="phan" id="noi-lo">
+  <h2>Mười câu khách tự hỏi, và chỗ giao diện phải trả lời</h2>
+  <p class="dan">Rút từ 12 nỗi lo của khách lần đầu sang Trung Quốc và 15 nỗi lo của khách đi Sa Pa tự túc trong Bước 03. Trang tour nào thiếu một câu trả lời thì chưa nên chạy quảng cáo.</p>
+  <div class="bang"><table class="dc">
+    <thead><tr><th>Khách tự hỏi</th><th>Khối trả lời trên giao diện</th><th>Nằm ở màn hình</th></tr></thead>
+    <tbody id="lo"></tbody>
+  </table></div>
+</section>
+
+<section class="phan" id="nut">
+  <h2>Chữ trên nút bấm</h2>
+  <p class="dan">Mỗi màn hình chỉ có một nút chính màu xanh rừng. Chữ trên nút lấy từ Bước 07, 09 và 14; những nút tệp gốc chưa có em ghi nhãn đề xuất.</p>
+  <div class="bang"><table class="dc">
+    <thead><tr><th>Dùng khi</th><th>Tiếng Việt</th><th>Tiếng Anh</th><th>Nguồn</th></tr></thead>
+    <tbody id="cta"></tbody>
+  </table></div>
+  <p class="thoat">Với khách quốc tế, tệp gốc dặn nút nên mời nhận cẩm nang hoặc lên lịch trình, không thúc mua ngay.</p>
+</section>
+
+<section class="phan" id="cau-chu">
+  <h2>Câu chữ: nên viết và không được viết</h2>
+  <p class="dan">Giọng của Trip Xin Chào là "một người bạn bản địa am hiểu, chân thành, có trách nhiệm". Bảng lấy từ Bước 07 và Bước 14.</p>
+  <div class="hai">
+    <div><h3>Nên viết</h3><ul class="ds nen">
+      <li>Chi phí và quyền lợi rõ ràng</li><li>Đối tác đã được kiểm tra</li><li>Hỗ trợ theo chính sách công bố</li><li>Trải nghiệm thực tế của khách hàng</li><li>Tour do đối tác lữ hành đủ điều kiện thực hiện</li><li>Ghi nguồn và ngày cập nhật cho thông tin giấy tờ, thời tiết</li><li>Hình do đội Trip Xin Chào tự chụp tại địa phương</li></ul></div>
+    <div><h3>Không được viết</h3><ul class="ds cam">
+      <li>Hỗ trợ 24/7, khi chưa đủ người</li><li>Bảo đảm an toàn tuyệt đối</li><li>Rẻ nhất thị trường, tốt nhất Việt Nam</li><li>Giá gạch ngang ảo, quà "trị giá" ảo, hạn ưu đãi giả</li><li>Đánh giá giả, lời khen do AI viết, hình khách chưa xin phép</li><li>Đưa các mục tiêu (hài lòng 95%, NPS 70) lên như thành tích đã đạt</li><li>Giá chưa xác nhận hiển thị như giá bán</li></ul></div>
+  </div>
+</section>
+
+<section class="phan" id="mau-chu">
+  <h2>Màu, chữ và kích thước</h2>
+  <p class="dan">Bước 07 đề xuất xanh rừng làm màu chính. Chị muốn giữ xanh đậm gốc, nên em dùng cách phối đã gửi ở bảng màu: xanh đậm làm nền thương hiệu, xanh rừng cho nút hành động, vàng lúa cho giá và ưu đãi.</p>
+  <div class="mau">
+    <div class="m"><i style="background:#13254D"></i><span>Xanh đậm<small>#13254D · đầu trang, chữ · 60%</small></span></div>
+    <div class="m"><i style="background:#F7F3EA"></i><span>Trắng ngà<small>#F7F3EA · nền</small></span></div>
+    <div class="m"><i style="background:#176B50"></i><span>Xanh rừng<small>#176B50 · mọi nút chính · 30%</small></span></div>
+    <div class="m"><i style="background:#DDB877"></i><span>Vàng lúa<small>#DDB877 · giá, Trip Club · 10%</small></span></div>
+    <div class="m"><i style="background:#A8432B"></i><span>Đỏ gạch<small>#A8432B · báo lỗi, cảnh báo</small></span></div>
+    <div class="m"><i style="background:#124C3C"></i><span>Xanh rừng sẫm<small>#124C3C · màu chính trong Bước 07</small></span></div>
+  </div>
+  <div class="bang"><table class="dc">
+    <thead><tr><th>Hạng mục</th><th>Quy định</th><th>Nguồn</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Hạng mục">Chữ tiêu đề</td><td data-l="Quy định">Be Vietnam Pro, đậm</td><td data-l="Nguồn"><span class="nhan-g">tệp gốc</span></td></tr>
+      <tr><td data-l="Hạng mục">Chữ nội dung, bảng giá, biểu mẫu</td><td data-l="Quy định">Inter (hoặc dùng luôn Be Vietnam Pro để chỉ tải một bộ chữ)</td><td data-l="Nguồn"><span class="nhan-g">tệp gốc</span></td></tr>
+      <tr><td data-l="Hạng mục">Cỡ chữ</td><td data-l="Quy định">Nội dung 16, chú thích 14, tiêu đề trang 28–40</td><td data-l="Nguồn"><span class="nhan-dx">em đề xuất</span></td></tr>
+      <tr><td data-l="Hạng mục">Nút và ô nhập</td><td data-l="Quy định">Cao tối thiểu 44, một nút chính mỗi màn hình, nút chính luôn nằm trong tầm ngón cái trên điện thoại</td><td data-l="Nguồn"><span class="nhan-dx">em đề xuất</span></td></tr>
+      <tr><td data-l="Hạng mục">Độ tương phản</td><td data-l="Quy định">Chữ trên nền đạt 4,5:1; không dùng vàng lúa làm màu chữ trên nền sáng</td><td data-l="Nguồn"><span class="nhan-dx">em đề xuất</span></td></tr>
+      <tr><td data-l="Hạng mục">Hình ảnh</td><td data-l="Quy định">Bốn nhóm: thiên nhiên bản địa, con người thật, sản phẩm bản địa, trải nghiệm thật. Hình minh hoạ không dùng làm bằng chứng chất lượng</td><td data-l="Nguồn"><span class="nhan-g">tệp gốc</span></td></tr>
+      <tr><td data-l="Hạng mục">Màu riêng từng dịch vụ</td><td data-l="Quy định">Chỉ dùng cho nhãn và biểu tượng dịch vụ; nút bấm vẫn một màu xanh rừng trên toàn trang</td><td data-l="Nguồn"><span class="nhan-dx">em đề xuất</span></td></tr>
+      <tr><td data-l="Hạng mục">Tốc độ</td><td data-l="Quy định">Trang tour hiện nội dung chính trong khoảng 2,5 giây trên mạng di động</td><td data-l="Nguồn"><span class="nhan-dx">em đề xuất</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="phan" id="do">
+  <h2>Đo trên web: sự kiện nào, ở màn hình nào</h2>
+  <p class="dan">Bước 09 yêu cầu năm sự kiện: xem trang, để lại thông tin, chọn sản phẩm, thanh toán, đi xong. Em gắn từng sự kiện vào màn hình và thêm ba sự kiện phụ để tìm được chỗ khách rơi.</p>
+  <div class="bang"><table class="dc">
+    <thead><tr><th>Sự kiện</th><th>Bắn khi</th><th>Màn hình</th><th>Trả lời câu hỏi</th><th>Nguồn</th></tr></thead>
+    <tbody id="sk"></tbody>
+  </table></div>
+  <p class="thoat">Mọi đường dẫn quảng cáo gắn nguồn kênh và chiến dịch. Mỗi sự kiện mang theo mã tour và mã khách trong CRM, để nối được từ lượt xem đến lợi nhuận.</p>
+</section>
+
+<section class="phan" id="lo-trinh">
+  <h2>Thứ tự làm theo quý, năm 2027</h2>
+  <p class="dan">Bám lộ trình sản phẩm trong Bước 04 và Bước 08. Cột đầu là việc phải xong trước khi bật quảng cáo.</p>
+  <div class="quy">
+    <div class="qy"><h3>Trước khi mở bán</h3><ul><li>Chốt tên miền chính (tệp có nhắc cả chipsinchao.com)</li><li>Chốt đối tác lữ hành và hợp đồng đại lý</li><li>Chốt giá, lịch khởi hành, điều kiện đổi huỷ từng tour</li><li>Chốt giờ làm việc và kênh liên hệ</li><li>Rà logo đang dùng trước khi vẽ mới</li></ul></div>
+    <div class="qy"><h3>Quý 1</h3><ul><li>Trang chủ, danh mục, trang tour Sa Pa và Hà Khẩu</li><li>Biểu mẫu nhận quà, trang cảm ơn, cẩm nang</li><li>Trip Planner bản cơ bản</li><li>Xin giữ chỗ, xác nhận qua người thật</li><li>Trang niềm tin, liên hệ</li><li>Đăng ký thành viên, ba hạng đầu</li><li>Khảo sát 5 câu</li></ul></div>
+    <div class="qy"><h3>Quý 2</h3><ul><li>Trip Passport: chuyến của tôi</li><li>Trợ lý AI song ngữ, có nút chuyển người thật</li><li>Trang tour ANKAVILO</li><li>Trang tiếng Anh cho Sa Pa</li><li>Bật tích điểm, ví điểm</li><li>Dịch vụ thêm (xe, vé, nâng hạng phòng)</li></ul></div>
+    <div class="qy"><h3>Quý 3 và 4</h3><ul><li>Giới thiệu bạn, bảng theo dõi thưởng</li><li>Gửi và theo dõi phản ánh Trip Care</li><li>Trang Signature, thử khách quốc tế</li><li>Mã QR tại đối tác</li><li>Hạng Platinum, Diamond</li><li>Sổ kỷ niệm trong Trip Passport</li></ul></div>
+  </div>
+</section>
+
+<section class="phan" id="quyet">
+  <h2>Mười hai việc 14 tệp chưa quy định, cần chị quyết</h2>
+  <p class="dan">Tệp gốc phác trang chủ, Trip Passport, màn hình thành viên và bảng giới thiệu. Phần còn lại chưa có. Em đưa sẵn một phương án cho mỗi việc để chị chỉ cần đồng ý hoặc sửa.</p>
+  <div class="bang"><table class="dc">
+    <thead><tr><th>Việc</th><th>Tệp gốc nói gì</th><th>Em đề xuất</th></tr></thead>
+    <tbody id="qd"></tbody>
+  </table></div>
+</section>
+
+</main>
+
+<script>
+{
+const DX=' <span class="nhan-dx">em đề xuất</span>',GOC=' <span class="nhan-g">tệp gốc</span>';
+/* khối: [loại, chữ, đề xuất?] */
+const S=[
+{t:'Trang chủ',u:'tripxinchao.com',c:'Chặng 1 · Nguồn khách',q:'Quý 1',n:'Tệp gốc (Bước 07, 08, 14)',
+ m:'Trong 5 giây khách hiểu: đây là nơi lo chuyến đi Sa Pa, Vân Nam và đặc sản, có người chịu trách nhiệm.',
+ lo:['Đơn vị này có thật, có hợp pháp không?','Mình nên bắt đầu từ đâu?'],
+ nut:'Khám phá hành trình',thu:'Chưa thu gì. Chỉ ghi nguồn kênh và mã giới thiệu nếu có.',
+ do:'Tỷ lệ bấm vào /travel; tỷ lệ thoát; tỷ lệ dùng ô trợ lý',dc:'A1, A2',
+ k:[['top','Trip Xin Chào|VI / EN'],['hero','Khám phá bản địa theo cách của bạn|Bản địa thật – An tâm thật'],['card','Tôi muốn đi du lịch|Khám phá hành trình →'],['card','Tôi muốn mua đặc sản|Mua đặc sản → (mở sau)'],['hh','Bạn đang tìm dịch vụ gì?'],['grid','Du lịch|Đặc sản|Khách sạn|Nhà hàng|Xe máy|Ô tô'],['hh','Khám phá nổi bật'],['img','Sa Pa Trọn Vẹn · 3 ngày 2 đêm'],['in','Tôi muốn đi Sa Pa 3 ngày cùng gia đình…'],['tin','Thông tin minh bạch và đối tác được tuyển chọn.'],['pp','Công ty TNHH Innersa Global · mã số thuế · liên hệ',1]]},
+{t:'Danh mục tour',u:'/travel',c:'Chặng 1 · Nguồn khách',q:'Quý 1',n:'Em đề xuất (tệp gốc chỉ có tên đường dẫn)',
+ m:'Giúp khách chọn đúng tour theo số ngày, ngân sách và người đi cùng, không phải đọc hết.',
+ lo:['Hành trình nào hợp với nhóm của mình?','Giá đã gồm những gì?'],
+ nut:'Xem hành trình',thu:'Chưa thu gì.',
+ do:'Tỷ lệ bấm vào trang tour; bộ lọc nào được dùng',dc:'A2, B3, B5',
+ k:[['top','Trip Travel|VI / EN'],['hh','An tâm khám phá những vùng đất mới'],['grid','Sa Pa|Hà Khẩu|Vân Nam',1],['grid','2 ngày|3 ngày|Có trẻ nhỏ',1],['card','Sa Pa Cuối Tuần · 2N1Đ|từ 1.890.000 đ mỗi khách · đã gồm thuế phí'],['card','Sa Pa Trọn Vẹn · 3N2Đ|từ 3.500.000 đ mỗi khách · đã gồm thuế phí'],['card','ANKAVILO · Sa Pa và Hà Khẩu|từ 4.990.000 đ mỗi khách · quý 2'],['btn2','Chưa biết chọn? Thiết kế chuyến đi của tôi'],['tin','Tour do đối tác lữ hành đủ điều kiện thực hiện.']]},
+{t:'Trang tour',u:'/travel/sa-pa-tron-ven',c:'Chặng 1 → 2',q:'Quý 1',n:'Nội dung bắt buộc từ tệp gốc; thứ tự khối em đề xuất',
+ m:'Trả lời đủ mười nỗi lo trước khi khách phải hỏi, rồi mời nhận lịch trình hoặc xin giữ chỗ.',
+ lo:['Tổng giá gồm gì, không gồm gì?','Ai tổ chức, tiền chuyển cho ai?','Đổi huỷ thì mất bao nhiêu?','Khách sạn có giống ảnh không?','Trời mưa thì sao? Có hợp trẻ nhỏ, người lớn tuổi?'],
+ nut:'Kiểm tra lịch khởi hành',thu:'Chưa thu, cho đến khi khách bấm nút.',
+ do:'Lượt xem trang; tỷ lệ để lại thông tin; cuộn tới khối giá; bấm xem hồ sơ đối tác',dc:'A2, B4, B7',
+ k:[['top','Sa Pa Trọn Vẹn|VI / EN'],['img','Ảnh thật do đội Trip Xin Chào chụp'],['hh','Sa Pa Trọn Vẹn · 3 ngày 2 đêm'],['row','Giá mỗi khách|3.500.000 đ'],['pp','Đã gồm thuế. Xem phụ phí áp dụng.'],['card','Giá đã gồm|xe, phòng hạng đã ghi, bữa ăn, vé…'],['card','Giá chưa gồm|chi tiêu cá nhân, phụ thu cuối tuần…'],['card','Lịch trình từng ngày|có giờ nghỉ, phương án khi mưa'],['card','Ai tổ chức tour này|hồ sơ đối tác lữ hành, hợp đồng'],['card','Đổi và huỷ|mốc ngày, mức phí',1],['card','Hợp với ai|trẻ nhỏ, người lớn tuổi, mức đi bộ',1],['tin','Một đầu mối Trip Care suốt chuyến, theo chính sách công bố.'],['btn','Kiểm tra lịch khởi hành'],['btn2','Nhận lịch trình miễn phí']]},
+{t:'Biểu mẫu nhận quà',u:'/explore/cam-nang-sa-pa',c:'Chặng 2 · Quà miễn phí',q:'Quý 1',n:'Ý tưởng từ tệp gốc; danh sách ô nhập em đề xuất',
+ m:'Đổi một món quà đủ giá trị lấy cách liên hệ và sự đồng ý. Càng ít ô càng tốt.',
+ lo:['Để lại số có bị gọi làm phiền không?','Thông tin của mình có được bảo vệ?'],
+ nut:'Nhận cẩm nang',thu:'Tên gọi; Zalo hoặc email (một trong hai); ô đồng ý nhận tin; kênh muốn nhận. Không xin hộ chiếu, giấy tờ.',
+ do:'Tỷ lệ để lại thông tin = lead ÷ lượt vào; ô nào khách bỏ dở',dc:'A2, A3 → B1',
+ k:[['top','Trip Explore|VI / EN'],['hh','Cẩm nang Sa Pa: chuẩn bị gì, đi đâu, tốn bao nhiêu'],['pp','Có danh sách hành lý, lịch trình mẫu và phương án khi trời mưa. Cập nhật tháng này.'],['in','Tên của bạn',1],['in','Số Zalo hoặc email',1],['chk','Tôi đồng ý nhận cẩm nang và tư vấn từ Trip Xin Chào qua kênh này. Có thể ngừng bất cứ lúc nào.'],['btn','Nhận cẩm nang'],['pp','Bạn cũng trở thành thành viên Trip Club hạng Explorer, miễn phí.'],['tin','Không gọi điện khi bạn chưa cho phép.',1]]},
+{t:'Trang cảm ơn, ba câu hỏi',u:'/explore/cam-on',c:'Chặng 2 → 3',q:'Quý 1',n:'Ba câu hỏi từ tệp gốc (gửi sau 2 giờ); hỏi luôn trên trang là em đề xuất',
+ m:'Trao quà ngay, rồi mời khách tự trả lời ba câu để lịch trình sát nhu cầu. Không trả lời vẫn nhận quà.',
+ lo:['Mình có bị ép mua không?'],
+ nut:'Cá nhân hóa lịch trình',thu:'Ngày dự định đi; số người và có trẻ nhỏ, người lớn tuổi không; ngân sách mỗi người. Tất cả là tuỳ chọn.',
+ do:'Tỷ lệ trả lời ba câu; điểm lead sau khi trả lời',dc:'B1, B2',
+ k:[['top','Trip Xin Chào|VI / EN'],['hh','Cẩm nang đã gửi qua Zalo của bạn'],['btn2','Mở cẩm nang ngay'],['hh','Ba câu để lịch trình hợp với bạn hơn'],['grid','Tháng này|1–3 tháng|Chưa rõ',1],['grid','2 người|3–5|Trên 5',1],['grid','Dưới 2 tr|2–4 tr|Trên 4 tr',1],['chk','Có trẻ nhỏ hoặc người lớn tuổi'],['btn','Cá nhân hóa lịch trình'],['pp','Bỏ qua cũng được. Chúng tôi sẽ không nhắn quá 2 tin mỗi tuần.']]},
+{t:'Trip Planner và trợ lý',u:'/explore/trip-planner',c:'Chặng 4 → 5',q:'Quý 1 bản cơ bản · Quý 2 có AI',n:'Tệp gốc (Bước 04, 08)',
+ m:'Ra một lịch trình sơ bộ đủ rõ để khách gửi cho người thân, và biết lúc nào nên chuyển sang người thật.',
+ lo:['Cả nhóm chưa thống nhất lịch thì sao?','Thông tin này có chính xác không?'],
+ nut:'Thiết kế chuyến đi của tôi',thu:'Điểm đến, số ngày, sở thích. Khách chưa đăng ký thì hỏi Zalo hoặc email khi lưu lịch trình.',
+ do:'Lịch trình được tạo; tỷ lệ chia sẻ; tỷ lệ xin báo giá sau khi tạo',dc:'B2, B5, C1',
+ k:[['top','Trip Planner|VI / EN'],['hh','Lịch trình sơ bộ của bạn'],['card','Ngày 1 · Lào Cai → Sa Pa|bản Cát Cát, phố cổ buổi tối'],['card','Ngày 2 · Fansipan|có phương án khi trời mưa'],['card','Ngày 3 · Bản Tả Van|về Lào Cai trước 17 giờ'],['row','Dự toán mỗi người|khoảng 3,5 triệu'],['btn','Nhận tư vấn và báo giá'],['btn2','Gửi cho người đi cùng'],['tin','Trợ lý chỉ trả lời theo thông tin đã xác nhận. Giá và điều kiện xuất nhập cảnh do chuyên viên duyệt.'],['btn2','Nói chuyện với chuyên viên',1]]},
+{t:'Báo giá chia sẻ được',u:'/travel/bao-gia/…',c:'Chặng 5 · Tư vấn, báo giá',q:'Quý 1',n:'Yêu cầu "dễ chia sẻ cho người thân" từ tệp gốc; bố cục em đề xuất',
+ m:'Một trang riêng cho từng khách, mở bằng đường dẫn, để người tổ chức gửi cho vợ chồng, bạn bè cùng xem và cùng quyết.',
+ lo:['Tổng tiền cả nhóm là bao nhiêu?','Có khoản nào phát sinh sau không?','Người thân chưa đồng ý'],
+ nut:'Giữ chỗ',thu:'Không thu thêm. Ghi lại ai mở, mở mấy lần.',
+ do:'Tỷ lệ mở báo giá; số lần chia sẻ; tỷ lệ chốt; lý do chưa mua (8 lý do)',dc:'C1, C2, C3, C4',
+ k:[['top','Báo giá cho chị Lan|Còn hạn 5 ngày'],['hh','Sa Pa Trọn Vẹn · 14–16/3 · 4 người'],['row','4 khách × 3.500.000 đ|14.000.000 đ'],['row','Nâng hạng phòng (tự chọn)|+ 600.000 đ'],['row','Tổng|14.600.000 đ'],['pp','Không thu khoản nào ngoài bảng này khi chưa được bạn đồng ý.'],['card','Đã gồm · Chưa gồm|bấm để xem'],['card','Đổi và huỷ|bấm để xem'],['card','Chuyên viên của bạn|tên, Zalo, giờ làm việc'],['btn','Giữ chỗ'],['btn2','Xem gói nhẹ hơn: Sa Pa Cuối Tuần'],['btn2','Gửi cho người đi cùng']]},
+{t:'Giữ chỗ và thanh toán',u:'/travel/giu-cho',c:'Chặng 6 · Mua tour',q:'Quý 1 (qua người thật)',n:'Em đề xuất toàn bộ: 14 tệp không tả bước đặt và thanh toán',
+ m:'Quý 1: khách gửi yêu cầu giữ chỗ, chuyên viên xác nhận còn chỗ với đối tác rồi mới gửi hướng dẫn thanh toán. Chưa thu tiền tự động trên web.',
+ lo:['Chuyển tiền rồi có bị lừa không?','Tiền chuyển cho ai?','Huỷ thì mất bao nhiêu?'],
+ nut:'Gửi yêu cầu giữ chỗ',thu:'Họ tên người đại diện, số điện thoại, số khách (người lớn, trẻ em), ngày đi, ghi chú riêng. Giấy tờ tuỳ thân chỉ xin ở bước làm thủ tục, lưu riêng, không dùng cho marketing.',
+ do:'Bắt đầu giữ chỗ; gửi xong; thanh toán xong; bỏ dở ở bước nào',dc:'C4 → D1',
+ k:[['top','Giữ chỗ|Bước 1 / 2'],['hh','Sa Pa Trọn Vẹn · 14–16/3'],['in','Họ tên người đại diện',1],['in','Số điện thoại',1],['row','Người lớn|4',1],['row','Trẻ em|0',1],['in','Ghi chú: ăn chay, người lớn tuổi…',1],['card','Thanh toán thế nào|đặt cọc bao nhiêu, chuyển cho pháp nhân nào',1],['card','Đổi và huỷ|mốc ngày, mức phí',1],['chk','Tôi đã đọc điều kiện đổi huỷ'],['btn','Gửi yêu cầu giữ chỗ',1],['pp','Chuyên viên xác nhận còn chỗ trong giờ làm việc, rồi mới gửi hướng dẫn thanh toán.',1]]},
+{t:'Xác nhận đặt chỗ',u:'/club/chuyen/…',c:'Chặng 6 → 7',q:'Quý 1',n:'Nội dung từ tệp gốc (Bước 09)',
+ m:'Khách thấy ngay bằng chứng: mã đặt chỗ, đã trả gì, được gì, ai lo cho mình.',
+ lo:['Xác nhận này có thật không? Đối tác đã xác nhận chưa?','Gặp việc thì gọi ai?'],
+ nut:'Lưu thông tin chuyến',thu:'Không thu thêm.',
+ do:'100% đơn có xác nhận; tỷ lệ mở tin xác nhận; tỷ lệ thanh toán xong',dc:'D1',
+ k:[['top','Đã xác nhận|TXC-250314'],['hh','Cảm ơn chị Lan. Chỗ của bạn đã được giữ.'],['row','Mã đặt chỗ|TXC-250314'],['row','Đã thanh toán|4.380.000 đ (cọc)'],['row','Còn lại|10.220.000 đ, trước 7/3'],['card','Quyền lợi của bạn|phòng, xe, bữa ăn, vé đã gồm'],['card','Chính sách đổi huỷ|bấm để xem'],['card','Người phụ trách|tên, Zalo, điện thoại'],['tin','Đối tác lữ hành đã xác nhận đặt chỗ này.'],['btn','Lưu thông tin chuyến'],['pp','Bạn sẽ nhận nhắc chuẩn bị trước 7, 3 và 1 ngày.']]},
+{t:'Trip Passport: chuyến của tôi',u:'/club/chuyen-cua-toi',c:'Chặng 7 và 8',q:'Quý 2',n:'Tệp gốc (Bước 04, 08, 13): tám cấu phần',
+ m:'Mọi thứ của chuyến đi ở một nơi, mang tên khách. Trước chuyến để chuẩn bị, trong chuyến để tra nhanh và gọi người hỗ trợ.',
+ lo:['Thất lạc xác nhận, thiếu giấy tờ','Không biết liên hệ ai','Trời xấu thì đi đâu?'],
+ nut:'Liên hệ Trip Care',thu:'Dịp riêng (sinh nhật, kỷ niệm) nếu khách muốn chia sẻ; lưu ý sức khoẻ, ăn uống.',
+ do:'Tỷ lệ khách mở trước chuyến; mục nào được mở nhiều; tỷ lệ mua thêm dịch vụ',dc:'D1, D2, D3, D4, E2',
+ k:[['top','Chuyến của chị Lan|còn 6 ngày'],['hh','Sa Pa Trọn Vẹn · 14–16/3'],['grid','Lịch trình|Xác nhận|Chi phí'],['grid','Cần chuẩn bị|Thời tiết|Hỗ trợ'],['grid','Chia sẻ|Kỷ niệm|Trợ lý'],['bar','Đã chuẩn bị 4 / 7 việc|57'],['card','Sa Pa 14–16/3: 9–15°C, có mưa nhỏ|đã có phương án thay thế cho ngày 2'],['card','Thêm cho chuyến này|xe riêng, đặt bàn, nâng hạng phòng · tự chọn'],['btn','Liên hệ Trip Care'],['pp','Trong chuyến đi, trang này không hiện quảng cáo.']]},
+{t:'Khảo sát 5 câu',u:'/club/khao-sat/…',c:'Chặng 9 · Sau chuyến',q:'Quý 1',n:'Tệp gốc (Bước 13): năm câu nguyên văn',
+ m:'Dưới một phút. Khách chấm thấp thì chuyển ngay cho Trip Care, không hiện lời mời bán.',
+ lo:['Góp ý xong có ai đọc không?'],
+ nut:'Gửi cảm nhận',thu:'Năm câu trả lời; đồng ý cho dùng lời nhận xét hay không.',
+ do:'Tỷ lệ trả lời; hài lòng ≥ 95%; NPS ≥ 70; vượt mong đợi ≥ 30%; độ dễ dàng',dc:'F1, F2',
+ k:[['top','Cảm ơn chị Lan|1 phút'],['hh','Bạn hài lòng thế nào với trải nghiệm vừa qua?'],['grid','Chưa tốt|Tạm được|Rất tốt'],['hh','Việc tìm kiếm, đặt và sử dụng dịch vụ có dễ dàng không?'],['grid','Khó|Bình thường|Dễ'],['hh','Điều gì khiến bạn hài lòng hoặc bất ngờ nhất?'],['in','Viết vài dòng…'],['hh','Bạn có sẵn sàng giới thiệu Trip Xin Chào không? (0–10)'],['bar','0 ………… 10|80'],['hh','Nếu được thay đổi một điều?'],['in','Viết vài dòng…'],['chk','Cho phép Trip Xin Chào dùng nhận xét này',1],['btn','Gửi cảm nhận']]},
+{t:'Trip Club của tôi',u:'/club',c:'Chặng 10 · Trip Club, mua tiếp',q:'Quý 1 bản gọn · Quý 2 có điểm',n:'Tệp gốc (Bước 10): có hình minh hoạ',
+ m:'Khách thấy mình đang ở hạng nào, có bao nhiêu điểm, còn bao xa tới hạng kế. Hiện tiến độ, không thúc ép chi tiêu.',
+ lo:['Điểm này dùng được vào đâu, bao giờ hết hạn?'],
+ nut:'Kiểm tra quyền lợi thành viên',thu:'Ngày sinh (tuỳ chọn, để nhận quà sinh nhật); sở thích du lịch.',
+ do:'Khách mua hàng vào Trip Club ≥ 70%; thành viên có giao dịch trong 90 ngày ≥ 40%; tỷ lệ dùng điểm 50–70%',dc:'F5, F6, G1, G2',
+ k:[['top','Trip Club|VI / EN'],['hh','Xin chào, thành viên Trip Club!'],['hero','TRIP CLUB · GOLD|Bản địa thật – An tâm thật · tích điểm ×1,2'],['row','Điểm khả dụng|1.250'],['row','Giá trị ưu đãi tương ứng|125.000 đ'],['bar','Tiến độ lên Platinum · 15 / 25 triệu|60'],['grid','Thẻ thành viên|Đổi điểm|Voucher'],['grid','Lịch sử mua|Giới thiệu|Trip Care'],['hh','Đặc quyền dành cho bạn'],['card','Ưu tiên tư vấn|hạng Gold'],['card','Quà sinh nhật|theo chính sách'],['btn','Kiểm tra quyền lợi thành viên']]},
+{t:'Giới thiệu bạn',u:'/club/gioi-thieu',c:'Chặng 11 · Giới thiệu',q:'Quý 3 (thử nghiệm từ quý 1 bằng tay)',n:'Tệp gốc (Bước 11): có hình bảng theo dõi',
+ m:'Lấy mã trong một chạm, biết rõ bạn mình được gì, mình được gì, và thưởng đang ở trạng thái nào.',
+ lo:['Thưởng có thật không, bao giờ nhận?','Vì sao thưởng của mình bị loại?'],
+ nut:'Sao chép mã giới thiệu',thu:'Không thu thông tin của người bạn. Bạn tự đăng ký qua đường dẫn.',
+ do:'Tỷ lệ gửi mã; khách mới qua giới thiệu hướng tới 15%; thưởng đối soát 100%; gian lận dưới 1%',dc:'F4',
+ k:[['top','Giới thiệu bạn|TXC000128'],['hh','Bạn của bạn được 40.000 đ. Bạn nhận 800 điểm.'],['pp','Áp dụng cho đơn tour từ 5 triệu. Điểm ghi sau khi bạn của bạn đi xong chuyến.'],['card','tripxinchao.com/travel?ref=TXC000128|Mã QR · Chia sẻ qua Zalo'],['btn','Sao chép mã giới thiệu'],['grid','Lượt truy cập 34|Hoàn tất 2|Điểm 1.600'],['row','Anh Minh · Sa Pa Trọn Vẹn|Đã ghi điểm'],['row','Chị Hoa · Hà Khẩu|Chờ đối soát'],['row','Tự đặt bằng mã mình|Không hợp lệ · xem lý do'],['tin','Không thưởng để đổi lấy đánh giá tốt.']]},
+{t:'Phản ánh với Trip Care',u:'/club/trip-care',c:'Chặng 9 · nhánh khiếu nại',q:'Quý 1 qua Zalo · Quý 3 có màn hình',n:'Quy trình từ tệp gốc (Bước 13); màn hình em đề xuất',
+ m:'Khách không phải kể lại nhiều lần. Thấy rõ ai đang lo việc của mình và bao giờ có cập nhật.',
+ lo:['Mình có bị bỏ mặc không?','Bao giờ có người trả lời?'],
+ nut:'Gửi phản ánh',thu:'Chuyến liên quan (chọn sẵn), nội dung, hình ảnh nếu có, cách muốn được liên hệ.',
+ do:'Khiếu nại được tiếp nhận 100%; trả lời đầu ≤ 5 phút; báo phương án ≤ 2 giờ; khách xác nhận đã ổn',dc:'F2',
+ k:[['top','Trip Care|Phiếu #1042',1],['hh','Phòng không đúng hạng đã đặt'],['row','Người phụ trách|Chị Thu',1],['row','Cập nhật tiếp theo|trước 15:30',1],['card','✓ Đã tiếp nhận|10:02',1],['card','✓ Đang xác minh với khách sạn|10:20',1],['card','○ Phương án xử lý|dự kiến trước 12:00',1],['card','○ Bạn xác nhận kết quả|',1],['btn','Nhắn cho người phụ trách',1],['tin','Mốc thời gian tính trong giờ làm việc. Việc liên quan an toàn: gọi ngay số trên Trip Passport.',1]]}
+];
+const may=document.getElementById('may'),tt=document.getElementById('tt'),chon=document.getElementById('chon');
+const ve=([l,c,d])=>{const x=c.split('|'),k=d?' dx':'';
+ if(l==='top')return `<div class="top${k}">${x[0]}<span>${x[1]||''}</span></div>`;
+ if(l==='hero')return `<div class="hero${k}"><b>${x[0]}</b><small>${x[1]||''}</small></div>`;
+ if(l==='grid')return `<div class="grid${k}">${x.map(v=>`<span>${v}</span>`).join('')}</div>`;
+ if(l==='row')return `<div class="row${k}"><span>${x[0]}</span><span>${x[1]}</span></div>`;
+ if(l==='card')return `<div class="card${k}"><b>${x[0]}</b>${x[1]?`<small>${x[1]}</small>`:''}</div>`;
+ if(l==='bar')return `<div class="bar${k}" style="--w:${x[1]}%">${x[0]}<i></i></div>`;
+ return `<div class="${l}${k}">${c}</div>`};
+chon.innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="false" aria-controls="may"><i>${i+1}</i>${s.t}</button>`).join('');
+let HT=0;
+function mo(i,cuon){HT=i;const s=S[i];
+ chon.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));
+ may.innerHTML=s.k.map(ve).join('')+'<div class="cuoi"></div>';may.setAttribute('aria-label','Bản phác màn hình '+s.t);
+ tt.innerHTML=`<div><h4>MÀN HÌNH ${i+1} / ${S.length} · ${s.c.toUpperCase()}</h4><h3 style="font-size:22px;margin-top:4px">${s.t}</h3><p class="dan"><code>${s.u}</code> · ${s.q}</p></div>
+ <dl><dt>Việc màn hình phải làm</dt><dd>${s.m}</dd>
+ <dt>Nỗi lo phải trả lời</dt><dd><ul>${s.lo.map(x=>`<li>${x}</li>`).join('')}</ul></dd>
+ <dt>Nút chính</dt><dd><strong style="color:var(--xanh)">${s.nut}</strong></dd>
+ <dt>Thông tin thu</dt><dd>${s.thu}</dd>
+ <dt>Đo bằng</dt><dd>${s.do}</dd>
+ <dt>Điểm chạm trong sơ đồ</dt><dd>${s.dc}</dd>
+ <dt>Căn cứ</dt><dd>${s.n}</dd></dl>`;
+ document.getElementById('truoc').disabled=i===0;document.getElementById('sau').disabled=i===S.length-1;
+ if(cuon)document.getElementById('man-hinh').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});}
+chon.addEventListener('click',e=>{const b=e.target.closest('button');if(b)mo(+b.dataset.i)});
+document.getElementById('truoc').addEventListener('click',()=>mo(Math.max(0,HT-1),true));
+document.getElementById('sau').addEventListener('click',()=>mo(Math.min(S.length-1,HT+1),true));
+mo(0);
+
+const bang=(id,rows,L)=>document.getElementById(id).innerHTML=rows.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${L[i]}">${c}</td>`).join('')+'</tr>').join('');
+bang('lo',[
+ ['Đơn vị này có hợp pháp không? Ai tổ chức tour?','Khối "Ai tổ chức tour này": tên đối tác lữ hành, hồ sơ đã kiểm tra, hợp đồng; chân trang có pháp nhân, mã số thuế','Trang tour, trang niềm tin, trang chủ'],
+ ['Chuyển tiền rồi có bị lừa không? Tiền chuyển cho ai?','Khối "Thanh toán thế nào": chuyển cho pháp nhân nào, đặt cọc bao nhiêu, xác nhận gửi ngay','Giữ chỗ, xác nhận đặt chỗ'],
+ ['Tổng giá gồm gì, không gồm gì? Có phụ phí không?','Hai khối "Đã gồm" và "Chưa gồm" ngay dưới giá; giá ghi đủ thuế; câu "không thu khoản nào ngoài bảng này"','Trang tour, báo giá'],
+ ['Đổi hoặc huỷ thì mất bao nhiêu?','Khối "Đổi và huỷ" hiện trước nút thanh toán, có mốc ngày và mức phí','Trang tour, báo giá, giữ chỗ'],
+ ['Xác nhận của mình có thật không?','Mã đặt chỗ, dòng "đối tác đã xác nhận", tên người phụ trách','Xác nhận đặt chỗ, Trip Passport'],
+ ['Khách sạn có giống ảnh không? Hạng phòng nào?','Ảnh thật do đội tự chụp, ghi rõ hạng phòng và tiêu chuẩn; không dùng ảnh minh hoạ làm bằng chứng','Trang tour'],
+ ['Gặp sự cố thì gọi ai?','Một đầu mối Trip Care, có tên, Zalo, giờ làm việc; không ghi 24/7','Xác nhận, Trip Passport, Trip Care'],
+ ['Hành trình nào hợp với trẻ nhỏ, người lớn tuổi, ngân sách của mình?','Bộ lọc theo người đi cùng; khối "Hợp với ai"; ba phương án theo ngân sách','Danh mục, trang tour, Trip Planner'],
+ ['Trời mưa thì làm gì? Mặc gì?','Phương án thay thế trong lịch trình; thời tiết và danh sách chuẩn bị trong Trip Passport','Trang tour, Trip Passport'],
+ ['Sang Trung Quốc cần giấy tờ gì? Không biết tiếng Trung thì sao?','Khối "Giấy tờ cần có" có nguồn và ngày cập nhật, do người duyệt; ghi rõ tuỳ hồ sơ từng khách','Trang tour Hà Khẩu, Vân Nam, ANKAVILO']
+],['Khách hỏi','Khối trả lời','Màn hình']);
+bang('cta',[
+ ['Vào dịch vụ tour','Khám phá hành trình','Explore Tours',GOC],
+ ['Nhờ thiết kế chuyến','Thiết kế chuyến đi của tôi','Plan My Trip',GOC],
+ ['Nhận quà miễn phí','Nhận cẩm nang','Get Your Sapa Travel Guide',GOC],
+ ['Sau khi nhận quà','Cá nhân hóa lịch trình','Personalise My Itinerary'+DX,GOC+' (Việt)'],
+ ['Trang tour','Kiểm tra lịch khởi hành','Check Departure Dates'+DX,GOC+' (Việt)'],
+ ['Xem bằng chứng','Xem thông tin xác minh','View Verified Details'+DX,GOC+' (Việt)'],
+ ['Cần người thật','Nhận tư vấn','Talk to Us'+DX,GOC+' (Việt)'],
+ ['Chê giá, chưa sẵn sàng','Xem lựa chọn khác','See Other Options'+DX,GOC+' (Việt)'],
+ ['Tour ANKAVILO','Đăng ký nhận lịch trình ANKAVILO','—',GOC],
+ ['Đặt tour','Giữ chỗ · Gửi yêu cầu giữ chỗ','Request a Booking',DX],
+ ['Thành viên','Tham gia cộng đồng','Join Trip Club',GOC],
+ ['Thành viên','Kiểm tra quyền lợi thành viên','—',GOC],
+ ['Giới thiệu','Sao chép mã giới thiệu','—',GOC],
+ ['Khảo sát','Gửi cảm nhận','Send Feedback',DX]
+],['Dùng khi','Tiếng Việt','Tiếng Anh','Nguồn']);
+bang('sk',[
+ ['Xem trang','Mở trang tour hoặc cẩm nang','Trang tour, danh mục','Kênh nào mang người đến, tour nào được quan tâm',GOC],
+ ['Để lại thông tin','Gửi biểu mẫu nhận quà thành công','Biểu mẫu nhận quà','Tỷ lệ để lại thông tin; chi phí mỗi lead',GOC],
+ ['Trả lời ba câu','Bấm "Cá nhân hóa lịch trình"','Trang cảm ơn','Bao nhiêu lead rõ nhu cầu',DX],
+ ['Xin báo giá','Bấm "Nhận tư vấn và báo giá" hoặc "Kiểm tra lịch khởi hành"','Trang tour, Trip Planner','Tỷ lệ lead sang tư vấn',DX],
+ ['Chọn sản phẩm','Bấm "Giữ chỗ" trên báo giá','Báo giá','Tỷ lệ chốt; gói nào được chọn',GOC],
+ ['Bỏ dở giữ chỗ','Mở biểu mẫu giữ chỗ nhưng không gửi','Giữ chỗ','Khách rơi ở ô nào',DX],
+ ['Thanh toán','Chuyên viên ghi nhận đã nhận tiền','Xác nhận đặt chỗ','Doanh thu, khách mỗi đơn',GOC],
+ ['Đi xong','Chuyến hoàn tất, sau hạn hoàn huỷ','Ghi từ CRM','Hoa hồng thật, điểm Trip Club, thưởng giới thiệu',GOC]
+],['Sự kiện','Bắn khi','Màn hình','Trả lời','Nguồn']);
+bang('qd',[
+ ['Đặt ngay trên web hay gửi yêu cầu?','Không nói. Hành vi khách được tả là "tư vấn trực tuyến"','Quý 1 gửi yêu cầu giữ chỗ, chuyên viên xác nhận với đối tác rồi mới thu tiền. Đặt và trả ngay trên web để sau, khi đối tác cấp được số chỗ theo thời gian thật.'],
+ ['Thanh toán và đặt cọc','Không có phương thức, tỷ lệ cọc, hoá đơn','Chuyển khoản vào tài khoản pháp nhân có mã đặt chỗ trong nội dung; tỷ lệ cọc lấy theo hợp đồng với đối tác lữ hành.'],
+ ['Điều kiện đổi, huỷ, hoàn tiền','Chỉ yêu cầu "phải rõ trước khi thanh toán"','Lấy nguyên từ đối tác lữ hành từng tour; trình bày thành bảng mốc ngày và mức phí.'],
+ ['Vai trò pháp lý trên website','Tệp tả công ty phân phối tour của đối tác, chưa có câu công bố','Mỗi trang tour ghi "Tour do [tên đối tác] tổ chức; Trip Xin Chào tư vấn, giữ chỗ và chăm sóc". Cần chị và bên pháp lý duyệt câu chữ.'],
+ ['Tài khoản và đăng nhập','Không nói cách khách vào Trip Passport','Đăng nhập bằng số điện thoại và mã gửi qua Zalo hoặc SMS; không bắt đặt mật khẩu. Trip Passport mở được bằng đường dẫn riêng trong tin xác nhận.'],
+ ['Kênh liên hệ và giờ làm việc','Chỉ ghi "trong giờ làm việc"','Zalo OA là kênh chính cho khách Việt, email cho khách quốc tế; chị chốt khung giờ. Ngoài giờ có tin tự động ghi rõ lúc sẽ trả lời.'],
+ ['Tên miền','Nhắc cả tripxinchao.com và chipsinchao.com','Dùng một tên miền tripxinchao.com. Chị cho em biết chipsinchao.com là gì để xử lý chuyển hướng.'],
+ ['Trang chủ: hai cửa hay sáu ô?','Bước 07 vẽ sáu ô, Bước 08 vẽ hai cửa, Bước 14 chốt hai cửa và sáu dịch vụ bên dưới','Theo Bước 14. Khi Trip Local chưa mở, cửa "mua đặc sản" ghi "sắp mở" và mời để lại Zalo.'],
+ ['Hồ sơ đối tác hiện thế nào?','Chỉ nói "đối tác đã được kiểm tra"','Một khối trên trang tour: tên pháp nhân đối tác, số giấy phép lữ hành, ngày Trip Xin Chào kiểm tra hồ sơ.'],
+ ['Đánh giá của khách','Cấm đánh giá giả; chưa nói cách hiện','Chỉ hiện nhận xét từ khảo sát sau chuyến có mã đặt chỗ và khách đã cho phép; ghi tháng đi.'],
+ ['Tiếng Anh','Song ngữ cho Sa Pa; chưa nói cách đổi ngôn ngữ, tiền tệ','Đường dẫn /en/, nhớ lựa chọn của khách; giá vẫn ghi đồng Việt Nam kèm quy đổi tham khảo. Tour Trung Quốc chưa hiện ở bản tiếng Anh.'],
+ ['Logo và màu chính','Ba phác thảo logo; màu chính xanh rừng; chưa kiểm tra logo đang dùng','Giữ logo và xanh đậm đang dùng, phối xanh rừng và vàng lúa như bảng màu. Chị gửi em tệp logo gốc để lấy đúng mã màu.']
+],['Việc','Tệp gốc','Đề xuất']);
+}
+</script>
+</body>
+</html>
