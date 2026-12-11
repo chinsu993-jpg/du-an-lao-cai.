@@ -205,6 +205,59 @@ details p{font-size:14px;color:var(--phu);margin-top:8px}
 .bac strong{font-size:15px}
 .bac span{color:var(--phu);font-size:13px}
 @media(min-width:901px){.bac:nth-child(1){min-height:96px}.bac:nth-child(2){min-height:116px}.bac:nth-child(3){min-height:136px}.bac:nth-child(4){min-height:156px}.bac:nth-child(5){min-height:176px}.bac:nth-child(6){min-height:196px;border-top-color:var(--vang-v)}}
+
+/* bản đồ một trang */
+.gdn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.gdn button{font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--bg);border:1.5px solid var(--ke);border-radius:10px;padding:8px 10px;min-height:56px;display:grid;gap:1px;align-content:center}
+.gdn button b{font-size:14px;line-height:1.2}.gdn button small{font-size:12px;color:var(--phu)}
+.gdn button:hover{border-color:var(--xanh)}
+.gdn button[aria-pressed=true]{background:var(--dam);border-color:var(--dam);color:#fff}
+.gdn button[aria-pressed=true] small{color:var(--vang-v)}
+.gdn button:focus-visible{outline:2px solid var(--vang-v);outline-offset:2px}
+.gd-tt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gd-tt div{background:var(--the2);border-radius:10px;padding:10px 12px;font-size:14px;display:grid;gap:2px;align-content:start}
+.gd-tt small{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--phu)}
+.bd{display:grid;grid-template-columns:88px repeat(7,minmax(0,1fr));border:1px solid var(--ke);border-radius:12px;overflow:hidden;background:var(--bg)}
+.bd-c{display:grid;grid-row:1/span 6;grid-template-rows:subgrid}
+.bd-c>div{padding:8px;border-top:1px solid var(--ke);border-left:1px solid var(--ke);display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.bd-c>div:first-child{border-top:0}
+.bd-l>div{border-left:0;background:var(--the2);font-size:12px;font-weight:700;line-height:1.25;justify-content:center}
+.bd-l>div:first-child{background:var(--dam)}
+.bd-h{background:var(--dam);color:#fff;position:relative}
+.bd-h i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--vang-v);color:#13254D;display:grid;place-items:center;font-size:12px;font-weight:700}
+.bd-h b{font-size:14px;line-height:1.2}
+.bd-c:not(:last-child) .bd-h::after{content:"→";position:absolute;right:6px;top:8px;color:var(--vang-v);font-weight:700}
+.it{font-size:13px;line-height:1.3;background:var(--the);border:1px solid var(--ke);border-radius:7px;padding:5px 7px}
+.it.moi{background:var(--xanh-n);border-color:var(--xanh);border-width:1.5px;font-weight:500}
+.it.de{border-style:dashed;border-color:var(--vang)}
+.it em{font-style:normal;font-size:10px;font-weight:700;border-radius:99px;padding:0 5px;margin-right:4px;background:var(--the2);color:var(--phu);white-space:nowrap}
+.it.moi em{background:var(--xanh);color:light-dark(#fff,#0B1630)}
+.bd-vong{font-size:14px;color:var(--xanh);font-weight:600;text-align:right}
+@media(max-width:980px){
+ .gdn{grid-template-columns:repeat(2,minmax(0,1fr))}.gdn button:last-child{grid-column:1/-1}
+ .gd-tt{grid-template-columns:minmax(0,1fr)}
+ .bd{grid-template-columns:78px repeat(5,minmax(0,1fr))}
+ .bd-c{grid-column:1/-1;grid-row:auto;grid-template-rows:none;grid-template-columns:subgrid}
+ .bd-c>div{border-top:1px solid var(--ke);padding:6px}
+ .bd-c>div:first-child{border-top:1px solid var(--ke);border-left:0}
+ .bd-l>div{border-left:1px solid var(--ke);background:var(--dam);color:#fff;border-top:0!important}
+ .bd-h b{font-size:13px}
+ .bd-c:not(:last-child) .bd-h::after{content:"↓";right:auto;left:10px;top:auto;bottom:4px}
+ .it{font-size:12px;padding:4px 6px}
+ .bd-vong{text-align:left}
+}
+@media(max-width:600px){
+ .bd{grid-template-columns:minmax(0,1fr)}
+ .bd-l{display:none}
+ .bd-c{grid-template-columns:minmax(0,1fr)}
+ .bd-c>div{position:relative;padding:6px 8px 6px 86px;border-left:0}
+ .bd-c>div::before{content:attr(data-l);position:absolute;left:8px;top:8px;width:72px;font-size:12px;font-weight:700;color:var(--phu);line-height:1.25}
+ .bd-c>div.rong{display:none}
+ .bd-c>div.bd-h{flex-direction:row;align-items:center;gap:8px;padding:8px}
+ .bd-c>div.bd-h::before{display:none}
+ .bd-c:not(:last-child) .bd-h::after{left:auto;right:10px;bottom:auto;top:10px}
+ .it{font-size:13px}
+}
 .o-so{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:820px){.o-so{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .oso{background:var(--the2);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
@@ -221,13 +274,24 @@ details p{font-size:14px;color:var(--phu);margin-top:8px}
   <p class="chu-giai" style="color:#C9D0E0"><span>Không có nhãn: lấy đúng từ 14 tệp.</span><span><span class="nhan-dx">em đề xuất</span> là phần 14 tệp chưa có, em bổ sung để luồng liền mạch, chị duyệt lại.</span><span>Bản đã rà soát lại với tệp gốc ngày 11/12.</span></p>
 </div></header>
 <nav class="muc" aria-label="Mục lục"><div class="wrap">
-  <a href="#tong">Biểu đồ</a><a href="#giai-doan">12 giai đoạn</a><a href="#thang">Thang sản phẩm</a><a href="#qua">Quà miễn phí</a><a href="#travel">Luồng Travel</a><a href="#diem-cham">Kế hoạch điểm chạm</a><a href="#nang-cap">Mua gì, mời gì tiếp</a><a href="#bam-duoi">Quảng cáo bám đuổi</a><a href="#do">Đo lường</a><a href="#khieu-nai">Khiếu nại</a><a href="#gioi-thieu">Giới thiệu</a><a href="#club">Trip Club</a><a href="#phan-loai">Phân loại khách</a><a href="#nhom-khac">Nhóm khách khác</a><a href="#tu-dong">20 luồng tự động</a><a href="#thieu">Chỗ còn thiếu</a><a href="#mo-sau">5 dịch vụ mở sau</a>
+  <a href="#ban-do">Bản đồ một trang</a><a href="#tong">Từng chặng</a><a href="#giai-doan">12 giai đoạn</a><a href="#thang">Thang sản phẩm</a><a href="#qua">Quà miễn phí</a><a href="#travel">Luồng Travel</a><a href="#diem-cham">Kế hoạch điểm chạm</a><a href="#nang-cap">Mua gì, mời gì tiếp</a><a href="#bam-duoi">Quảng cáo bám đuổi</a><a href="#do">Đo lường</a><a href="#khieu-nai">Khiếu nại</a><a href="#gioi-thieu">Giới thiệu</a><a href="#club">Trip Club</a><a href="#phan-loai">Phân loại khách</a><a href="#nhom-khac">Nhóm khách khác</a><a href="#tu-dong">20 luồng tự động</a><a href="#thieu">Chỗ còn thiếu</a><a href="#mo-sau">5 dịch vụ mở sau</a>
 </div></nav>
 
 <main class="wrap">
 
+<section class="phan" id="ban-do">
+  <h2>Bản đồ một trang: bảy chặng của khách, nâng cấp qua bốn giai đoạn</h2>
+  <p class="dan">Đọc ngang là đường khách đi, từ lúc biết đến Trip Xin Chào đến lúc giới thiệu bạn. Đọc dọc là năm lớp việc của mình ở mỗi chặng. Chọn một giai đoạn để xem lúc đó hệ thống có gì: ô xanh là thứ mới thêm, ô trắng là thứ đã có từ giai đoạn trước, thứ chưa đến lượt thì chưa hiện.</p>
+  <div class="gdn" id="gdn" role="group" aria-label="Chọn giai đoạn triển khai"></div>
+  <div class="gd-tt" id="gd-tt" aria-live="polite"></div>
+  <div class="bd" id="bd"></div>
+  <p class="bd-vong">↺ Khách hài lòng mang khách mới quay lại chặng 1</p>
+  <p class="chu-giai"><span>Ô xanh: mới trong giai đoạn đang chọn.</span><span>Ô viền đứt: em đề xuất, 14 tệp chưa có.</span><span>WF và LC-W là mã luồng tự động trong Bước 09 và Bước 10.</span></p>
+  <p class="thoat">Chia giai đoạn theo lộ trình quý trong Bước 04, 08, 10, 11 và mức ưu tiên 1, 2, 3 của 20 luồng tự động. Điều kiện để sang giai đoạn sau là em đề xuất. Chi tiết từng chặng nằm ở các phần bên dưới.</p>
+</section>
+
 <section class="phan" id="tong">
-  <h2>Biểu đồ hành trình khách: bấm vào từng chặng để xem luồng</h2>
+  <h2>Chi tiết từng chặng: bấm để xem từng lần chạm</h2>
   <p class="dan">Khách đi theo mũi tên từ chặng 1 đến chặng 11, rồi mang khách mới quay lại chặng 1. Bấm vào một ô, luồng chi tiết của chặng đó hiện ngay bên dưới: từng lần chạm, chỗ rẽ, con số phải đo.</p>
   <div class="vd" role="group" aria-label="Mười một chặng của hành trình khách"><button type="button" class="n n1 " data-k="1" aria-pressed="false" aria-controls="chi-tiet"><i>1</i><strong>Nguồn khách</strong><small>người lạ thấy mình</small></button><button type="button" class="n n2 tru" data-k="2" aria-pressed="false" aria-controls="chi-tiet"><i>2</i><strong>Quà miễn phí</strong><small>để lại email, Zalo</small></button><button type="button" class="n n3 " data-k="3" aria-pressed="false" aria-controls="chi-tiet"><i>3</i><strong>CRM</strong><small>một mã mỗi khách</small></button><button type="button" class="n n4 " data-k="4" aria-pressed="false" aria-controls="chi-tiet"><i>4</i><strong>Nuôi dưỡng 30 ngày</strong><small>thư viện 9 tin</small></button><button type="button" class="n n5 " data-k="5" aria-pressed="false" aria-controls="chi-tiet"><i>5</i><strong>Tư vấn, báo giá</strong><small>theo dõi 1, 3, 7 ngày</small></button><button type="button" class="n n6 tru" data-k="6" aria-pressed="false" aria-controls="chi-tiet"><i>6</i><strong>Mua tour</strong><small>thang 5 bậc</small></button><button type="button" class="n n7 " data-k="7" aria-pressed="false" aria-controls="chi-tiet"><i>7</i><strong>Trước chuyến</strong><small>4 lần nhắc</small></button><button type="button" class="n n8 " data-k="8" aria-pressed="false" aria-controls="chi-tiet"><i>8</i><strong>Trong chuyến</strong><small>Trip Care đồng hành</small></button><button type="button" class="n n9 " data-k="9" aria-pressed="false" aria-controls="chi-tiet"><i>9</i><strong>Sau chuyến</strong><small>khảo sát, khiếu nại</small></button><button type="button" class="n n10 " data-k="10" aria-pressed="false" aria-controls="chi-tiet"><i>10</i><strong>Trip Club, mua tiếp</strong><small>mời lại theo mốc</small></button><button type="button" class="n n11 " data-k="11" aria-pressed="false" aria-controls="chi-tiet"><i>11</i><strong>Giới thiệu</strong><small>mã riêng, thưởng</small></button><button type="button" class="n lap" data-k="1" aria-controls="chi-tiet"><strong>↺ Vòng quay</strong><small>khách mới về lại chặng 1</small></button></div>
   <p class="chu-giai"><span>Số có vòng xanh: trụ cột năm 2027.</span><span>Ô vàng: chỗ rẽ hoặc bậc cao cấp.</span><span>Ô viền đứt: em đề xuất, 14 tệp chưa có.</span><span>Ô mờ: mở sau.</span></p>
@@ -772,6 +836,73 @@ details p{font-size:14px;color:var(--phu);margin-top:8px}
 </main>
 
 <script>
+{
+const GD=[
+ ['Giai đoạn 1','Nền móng · quý 1','Bán được tour Sa Pa và Hà Khẩu, phần lớn làm bằng tay, đo được từ đầu đến cuối.','1.400 lead mỗi tháng · chốt 6,5%','Đủ 30 ngày số liệu; khách nhắn được trả lời trong 5 phút; 100% đơn có xác nhận; khảo sát có người trả lời.'],
+ ['Giai đoạn 2','Tự động hoá · quý 2','Máy làm thay phần lặp lại: Trip Passport, trợ lý AI, tích điểm. Thêm tour ANKAVILO.','2.300 lead mỗi tháng · chốt 7,5%','Chuyến đúng cam kết từ 98%; hài lòng từ 95%; biết rõ lý do khách chưa mua; lãi đóng góp mỗi đơn dương.'],
+ ['Giai đoạn 3','Mở rộng · quý 3','Thêm nguồn khách và bậc cao: giới thiệu bạn, Signature, khách quốc tế, mã QR tại đối tác.','3.200 lead mỗi tháng · chốt 8,5%','Thưởng giới thiệu đối soát đủ 100%; gian lận dưới 1%; khách quốc tế thử nghiệm có người hỗ trợ tiếng Anh.'],
+ ['Giai đoạn 4','Trung thành · quý 4','Giữ khách lâu dài: hạng cao, cộng đồng, khách cao cấp, mời khách cũ trở lại.','4.200 lead mỗi tháng · chốt 9%','Nhìn lại cả năm, chọn thứ nhân rộng cho năm sau.']
+];
+const LN=['Khách làm gì','Khách thấy gì','Máy tự làm','Ai phụ trách','Đo con số nào'];
+/* mỗi mục: [giai đoạn, chữ, đề xuất?] */
+const C=[
+ ['Biết đến',[
+  [[1,'Tìm trên Google, lướt Facebook, TikTok, YouTube'],[3,'Quét mã QR tại khách sạn, nhà hàng đối tác'],[3,'Khách quốc tế tìm bằng tiếng Anh']],
+  [[1,'Video, bài viết bản địa'],[1,'Trang chủ, trang tour Sa Pa và Hà Khẩu'],[2,'Trang tour ANKAVILO'],[2,'Trang tiếng Anh cho Sa Pa'],[2,'Quảng cáo bám đuổi người đã ghé trang',1],[3,'Trang Sa Pa Signature']],
+  [[1,'Gắn nguồn kênh vào mọi đường dẫn'],[2,'Chia nhóm người đã ghé trang để nhắc lại',1]],
+  [[1,'Marketing']],
+  [[1,'Lượt xem, tỷ lệ bấm'],[1,'Chi phí mỗi lead ≤ 17.000 đ']]]],
+ ['Nhận quà',[
+  [[1,'Chọn một quà miễn phí'],[1,'Để lại Zalo hoặc email, đồng ý nhận tin']],
+  [[1,'Cẩm nang Sa Pa, Hà Khẩu, Vân Nam'],[1,'Trip Planner bản cơ bản'],[1,'Biểu mẫu ngắn và trang cảm ơn'],[2,'Trip Passport bản miễn phí'],[2,'Máy tính ngân sách']],
+  [[1,'WF01 nhận lead · WF02 gửi quà'],[1,'Cấp hạng Explorer, gửi lời chào (LC-W01)']],
+  [[1,'Marketing, người giữ CRM']],
+  [[1,'Tỷ lệ để lại thông tin = lead ÷ lượt vào trang']]]],
+ ['Nuôi dưỡng, tư vấn',[
+  [[1,'Trả lời ba câu: ngày đi, số người, ngân sách'],[1,'Hỏi giá, nhận báo giá, gửi cho người thân']],
+  [[1,'Thư viện 9 tin trong 30 ngày, tối đa 2 tin mỗi tuần'],[1,'Báo giá riêng, dễ chia sẻ'],[1,'Nhắc sau báo giá 1, 3, 7 ngày',1],[2,'Trợ lý AI hai ngôn ngữ, có nút gặp người thật']],
+  [[1,'WF03 phân loại · WF04 chuyển lead nóng · WF05 theo dõi báo giá'],[2,'Chấm điểm lead tự động'],[2,'WF14 mời gói cao hơn hoặc nhỏ hơn']],
+  [[1,'Tư vấn viên, làm tay'],[2,'AI hỗ trợ; giá và giấy tờ do người duyệt']],
+  [[1,'Trả lời khách ≤ 5 phút'],[1,'Tỷ lệ xin báo giá, tỷ lệ chốt'],[1,'Lý do chưa mua, 8 loại']]]],
+ ['Mua tour',[
+  [[1,'Gửi yêu cầu giữ chỗ, chuyển khoản',1]],
+  [[1,'Hà Khẩu Xin Chào, Sa Pa Cuối Tuần, Sa Pa Trọn Vẹn, Châu Hồng Hà'],[1,'Xác nhận: mã đặt chỗ, quyền lợi, đổi huỷ, người phụ trách'],[2,'ANKAVILO'],[2,'Dịch vụ thêm: xe, vé, nâng hạng phòng'],[3,'Sa Pa Signature, Hà Khẩu Trọn Vẹn'],[3,'Combo cho khách quốc tế, thử nghiệm'],[4,'Vân Nam Signature']],
+  [[1,'WF06 xác nhận đặt chỗ'],[1,'WF16 đối soát hoa hồng'],[1,'WF20 báo cáo lợi nhuận']],
+  [[1,'Tư vấn viên, đối tác lữ hành, kế toán']],
+  [[1,'Tỷ lệ thanh toán xong'],[1,'Khách mỗi đơn 2,1 → 2,5'],[1,'Lãi đóng góp mỗi đơn']]]],
+ ['Trước và trong chuyến',[
+  [[1,'Chuẩn bị theo danh sách, lên đường']],
+  [[1,'Nhắc trước 7, 3, 1 ngày qua Zalo'],[1,'Một đầu mối Trip Care suốt chuyến'],[2,'Trip Passport mang tên khách'],[2,'Mời dịch vụ thêm trước 3 ngày'],[2,'Quà chào mừng cho nhóm thử nghiệm'],[3,'Trip Protect: kết nối bảo hiểm, thử nghiệm']],
+  [[1,'WF07 nhắc chuẩn bị'],[2,'Cảnh báo khi dịch vụ thay đổi']],
+  [[1,'Trip Care làm tay, đối tác lữ hành'],[3,'Trip Care nâng cấp']],
+  [[1,'Chuyến đúng cam kết ≥ 98%'],[1,'Huỷ, hoàn ≤ 8%'],[2,'Tỷ lệ mua thêm']]]],
+ ['Sau chuyến',[
+  [[1,'Trả lời khảo sát, góp ý hoặc phản ánh']],
+  [[1,'Cảm ơn và khảo sát 5 câu sau 1 ngày'],[1,'Khiếu nại qua Zalo: 5 phút, 30 phút, 2 giờ, 24 giờ'],[2,'Album kỷ niệm',1],[3,'Màn hình theo dõi phản ánh',1],[4,'Sổ kỷ niệm trong Trip Passport'],[4,'Tin tròn một năm, nếu khách muốn nhận']],
+  [[1,'WF11 khảo sát · WF12 khiếu nại'],[1,'Dừng tin bán hàng khi có khiếu nại']],
+  [[1,'Trip Care, giám đốc trải nghiệm']],
+  [[1,'Hài lòng ≥ 95% · NPS ≥ 70'],[1,'Vượt mong đợi ≥ 30%']]]],
+ ['Mua tiếp, giới thiệu',[
+  [[1,'Gửi mã giới thiệu cho bạn, thử nghiệm'],[2,'Tích điểm, dùng điểm'],[4,'Tham gia cộng đồng Trip Lovers']],
+  [[1,'Trip Club ba hạng: Explorer, Silver, Gold'],[2,'Ví điểm: tour tích 0,2%'],[2,'Mời chuyến tiếp theo sau 30–90 ngày'],[3,'Trang giới thiệu bạn, bảng theo dõi thưởng'],[3,'Hạng Platinum, Diamond'],[4,'Concierge cá nhân, Trip Ambassador']],
+  [[2,'WF15 bán chéo · LC-W02 đến W07'],[3,'WF17 xếp hạng · WF18 giới thiệu'],[4,'WF19 mời khách cũ trở lại · LC-W08 đến W10']],
+  [[1,'Giám đốc trải nghiệm, Trip Care'],[3,'Tài chính đối soát thưởng']],
+  [[2,'Tỷ lệ mua lại'],[2,'Khách đã mua vào Trip Club ≥ 70%'],[3,'Khách mới qua giới thiệu, hướng tới 15%']]]]
+];
+const bd=document.getElementById('bd'),gdn=document.getElementById('gdn'),tt=document.getElementById('gd-tt');
+gdn.innerHTML=GD.map((g,i)=>`<button type="button" data-g="${i+1}" aria-pressed="false"><b>${g[0]}</b><small>${g[1]}</small></button>`).join('')+'<button type="button" data-g="0" aria-pressed="false"><b>Cả năm</b><small>xem hết, có ghi giai đoạn</small></button>';
+function veBD(g){
+ gdn.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===g)));
+ let moi=0;
+ const cot=C.map((c,i)=>`<div class="bd-c"><div class="bd-h"><i>${i+1}</i><b>${c[0]}</b></div>`+c[1].map((o,j)=>{const v=o.filter(x=>g===0||x[0]<=g);
+  return `<div data-l="${LN[j]}"${v.length?'':' class="rong"'}>`+v.map(x=>{const m=g>1&&x[0]===g;if(m)moi++;return `<span class="it${m?' moi':''}${x[2]?' de':''}">${g===0?`<em>GĐ ${x[0]}</em>`:m?'<em>mới</em>':''}${x[1]}</span>`}).join('')+'</div>'}).join('')+'</div>').join('');
+ bd.innerHTML='<div class="bd-c bd-l"><div></div>'+LN.map(l=>`<div>${l}</div>`).join('')+'</div>'+cot;
+ if(g===0)tt.innerHTML='<div><small>ĐANG XEM</small>Toàn bộ năm 2027. Mỗi ô ghi giai đoạn bắt đầu có.</div><div><small>LEAD MỖI THÁNG</small>1.400 → 2.300 → 3.200 → 4.200 (bộ số Bước 1)</div><div><small>CÁCH ĐỌC</small>Chọn từng giai đoạn để thấy hệ thống lớn dần.</div>';
+ else{const d=GD[g-1];tt.innerHTML=`<div><small>MỤC TIÊU ${d[0].toUpperCase()}</small>${d[2]}${g>1?` <b style="color:var(--xanh)">Thêm ${moi} thứ mới.</b>`:''}</div><div><small>SỐ CẦN ĐẠT (BỘ SỐ BƯỚC 1)</small>${d[3]}</div><div><small>${g<4?'ĐỦ ĐIỀU KIỆN SANG GIAI ĐOẠN SAU':'CUỐI NĂM'} <span class="nhan-dx">em đề xuất</span></small>${d[4]}</div>`;}
+}
+gdn.addEventListener('click',e=>{const b=e.target.closest('button');if(b)veBD(+b.dataset.g)});
+veBD(1);
+}
 {
 const DX=' <span class="nhan-dx">em đề xuất</span>';
 const G=[
