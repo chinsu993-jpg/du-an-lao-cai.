@@ -31,7 +31,7 @@
 <script src="js/lead.js?v=1112a"></script>
 <script>
 SG.khung('');
-var QUA = { 'cam-nang-sa-pa': 'Cẩm nang Sa Pa', 'cam-nang-ha-khau': 'Cẩm nang Hà Khẩu', 'cam-nang-van-nam': 'Cẩm nang Vân Nam' };
+var QUA = { 'cam-nang-sa-pa': 'Cẩm nang Sa Pa', 'cam-nang-ha-khau': 'Cẩm nang Hà Khẩu', 'cam-nang-van-nam': 'Cẩm nang Vân Nam', 'bang-tinh-sa-pa': 'Bảng tính ngân sách Sa Pa' };
 var qua = QUA[TXC.q.get('qua')] ? TXC.q.get('qua') : 'cam-nang-sa-pa';
 if (qua !== 'cam-nang-sa-pa') document.getElementById('h-qua').textContent = QUA[qua];
 TXC.gan(document.getElementById('f'), { loai: 'nhan_qua', tuyen: QUA[qua], ma: qua });

@@ -18,6 +18,7 @@
 <main id="noi-dung" class="khung">
   <section class="phan" style="padding-top:26px">
     <div class="dau-phan"><p class="nhan">Đã nhận</p><h1 id="h-co">Cảm ơn bạn. Tụi mình đã nhận yêu cầu.</h1><p id="p-co">Người thật của Trip Xin Chào sẽ liên hệ lại qua số bạn để lại, trong giờ làm việc.</p></div>
+    <p id="tai-qua" hidden><a class="nut chinh" id="a-qua" href="#" download>Tải quà về máy</a> <span id="ma-qua"></span></p>
     <div class="luoi-o" style="margin-top:18px">
       <div class="o"><h2>Trong lúc chờ</h2><p><a class="nut chinh" href="travel.html">Xem các hành trình</a></p><p><a class="nut sang" href="tour.html">Xem lộ trình Sa Pa từng ngày</a></p></div>
       <div class="o"><h2>Cần trả lời ngay?</h2><p>Bấm nút <b>Hỗ trợ</b> ở góc dưới bên phải để hỏi trợ lý hoặc nhắn Zalo.</p><p><button class="nut reu" type="button" data-ho-tro>Mở hỗ trợ</button></p></div>
@@ -33,6 +34,14 @@ var v = null; try { v = JSON.parse(sessionStorage.getItem('txc-vua-gui') || 'nul
 if (v) {
   if (v.ten) document.getElementById('h-co').textContent = 'Cảm ơn ' + v.ten + '. Tụi mình đã nhận yêu cầu.';
   var c = { nhan_qua: 'Cẩm nang sẽ được gửi qua Zalo' + (v.co_email ? ' và email' : '') + ' bạn để lại.', giu_cho: 'Người thật sẽ xác nhận còn chỗ với đối tác rồi gửi bạn hướng dẫn thanh toán.' }[v.loai];
+  /* Tệp quà đặt ở thư mục qua/ trên máy chủ. Mã voucher in ở trang cuối mỗi cuốn. */
+  var TEP = { 'cam-nang-sa-pa': ['qua/cam-nang-sa-pa.pdf', 'SAPA10'], 'cam-nang-ha-khau': ['qua/cam-nang-ha-khau-mong-tu-kien-thuy.pdf', 'HAKHAU10'], 'cam-nang-van-nam': ['qua/cam-nang-van-nam.pdf', 'VANNAM10'], 'bang-tinh-sa-pa': ['qua/bang-tinh-ngan-sach-sa-pa.xlsx', 'SAPA10'] };
+  if (v.loai === 'nhan_qua' && TEP[v.ma]) {
+    document.getElementById('a-qua').href = TEP[v.ma][0];
+    document.getElementById('ma-qua').textContent = 'Mã giảm 10% của bạn: ' + TEP[v.ma][1];
+    document.getElementById('tai-qua').hidden = false;
+    c = 'Bạn tải quà ngay bên dưới. Tụi mình cũng gửi lại qua Zalo' + (v.co_email ? ' và email' : '') + ' bạn để lại.';
+  }
   if (c) document.getElementById('p-co').textContent = c + ' Tụi mình làm việc trong giờ hành chính.';
 }
 </script>

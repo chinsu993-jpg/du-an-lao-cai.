@@ -72,7 +72,7 @@
         .then(function (ok) {
           nut.disabled = false;
           if (!ok) { bao.hidden = false; bao.textContent = 'Chưa gửi được. Bạn thử lại sau ít phút, hoặc bấm nút Hỗ trợ ở góc dưới để nhắn Zalo.'; return; }
-          try { sessionStorage.setItem('txc-vua-gui', JSON.stringify({ loai: o.loai, tuyen: o.tuyen || '', ten: than.ten, co_email: !!than.email })); } catch (e2) { /* bỏ qua */ }
+          try { sessionStorage.setItem('txc-vua-gui', JSON.stringify({ loai: o.loai, tuyen: o.tuyen || '', ma: o.ma || '', ten: than.ten, co_email: !!than.email })); } catch (e2) { /* bỏ qua */ }
           location.href = o.sau || 'cam-on.html';
         });
     });
