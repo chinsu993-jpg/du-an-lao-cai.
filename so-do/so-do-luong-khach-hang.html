@@ -82,6 +82,47 @@ svg{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}
 .xuong{display:flex;align-items:center;gap:8px;padding:2px 0 2px 28px;font-size:13px;color:var(--phu)}
 .xuong::before{content:"↓";font-size:20px;font-weight:700;color:var(--ink);line-height:1}
 @media(max-width:560px){.bando{padding-right:32px}.bando::after{right:10px}.vong{width:22px;line-height:22px;font-size:12px}.tang.dau::after,.tang.cuoi::after{right:-23px;width:22px}.tang.dau::before{right:-10px}}
+
+.vd{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 22px}
+.n{position:relative;font:inherit;color:var(--ink);text-align:left;cursor:pointer;background:var(--bg);border:1.5px solid var(--ke);border-radius:12px;padding:8px 10px 10px;min-height:96px;display:grid;gap:3px;align-content:start}
+.n i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--the2);color:var(--ink);display:grid;place-items:center;font-size:12px;font-weight:700}
+.n strong{font-size:14px;line-height:1.2}
+.n small{font-size:12px;color:var(--phu);line-height:1.3}
+.n:hover{border-color:var(--xanh)}
+.n:focus-visible{outline:2px solid var(--vang-v);outline-offset:2px}
+.n[aria-pressed=true]{background:var(--xanh-n);border-color:var(--xanh);border-width:2.5px}
+.n[aria-pressed=true] i{background:var(--xanh);color:light-dark(#fff,#0B1630)}
+.n.tru i{outline:2px solid var(--xanh);outline-offset:1px}
+.n::after{position:absolute;font-weight:700;color:var(--xanh);font-size:18px;line-height:1}
+.lap{border-style:dashed;border-color:var(--xanh);background:transparent;justify-items:start}
+.lap strong{color:var(--xanh)}
+.lap::after{content:"↑";top:-22px;left:50%;transform:translateX(-50%)}
+@media(min-width:640px){
+ .n1::after,.n2::after,.n3::after,.n4::after,.n5::after{content:"→";right:-20px;top:50%;transform:translateY(-50%)}
+ .n6::after{content:"↓";bottom:-22px;left:50%;transform:translateX(-50%)}
+ .n7::after,.n8::after,.n9::after,.n10::after,.n11::after{content:"←";left:-20px;top:50%;transform:translateY(-50%)}
+ .n7{grid-area:2/6}.n8{grid-area:2/5}.n9{grid-area:2/4}.n10{grid-area:2/3}.n11{grid-area:2/2}.lap{grid-area:2/1}
+}
+@media(max-width:639px){
+ .vd{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 20px}
+ .n{padding:6px 7px 8px;min-height:86px}.n strong{font-size:13px}.n small{font-size:11px}
+ .n1::after,.n2::after,.n7::after,.n8::after{content:"→";right:-18px;top:50%;transform:translateY(-50%)}
+ .n3::after,.n6::after,.n9::after{content:"↓";bottom:-22px;left:50%;transform:translateX(-50%)}
+ .n4::after,.n5::after,.n10::after,.n11::after{content:"←";left:-18px;top:50%;transform:translateY(-50%)}
+ .n4{grid-area:2/3}.n5{grid-area:2/2}.n6{grid-area:2/1}.n7{grid-area:3/1}.n8{grid-area:3/2}.n9{grid-area:3/3}.n10{grid-area:4/3}.n11{grid-area:4/2}.lap{grid-area:4/1}
+}
+.bando{padding-right:0;margin-top:6px}
+.bando::after,.vong,.bando .xuong,.tang.dau::after,.tang.cuoi::after,.tang.dau::before{display:none}
+.bando .tang{display:none;padding:14px 16px;gap:10px}
+.bando .tang.hien{display:grid}
+.bando .tang>header b{font-size:14px;color:var(--xanh)}
+.bando .tang.kho>header b{color:var(--vang-v)}
+.dieu-huong{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dieu-huong button{font:500 14px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ke);background:var(--the);color:var(--ink);cursor:pointer}
+.dieu-huong button:hover{border-color:var(--xanh)}
+.ct{display:grid;gap:6px}
+.ct h4{margin:6px 0 0;font-size:14px;color:var(--phu);font-weight:600}
+.ct a{color:var(--xanh);font-weight:600}
 /* 12 giai đoạn */
 .gd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(max-width:860px){.gd{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -180,77 +221,80 @@ details p{font-size:14px;color:var(--phu);margin-top:8px}
   <p class="chu-giai" style="color:#C9D0E0"><span>Không có nhãn: lấy đúng từ 14 tệp.</span><span><span class="nhan-dx">em đề xuất</span> là phần 14 tệp chưa có, em bổ sung để luồng liền mạch, chị duyệt lại.</span></p>
 </div></header>
 <nav class="muc" aria-label="Mục lục"><div class="wrap">
-  <a href="#tong">Bản đồ tổng</a><a href="#giai-doan">12 giai đoạn</a><a href="#thang">Thang sản phẩm</a><a href="#qua">Quà miễn phí</a><a href="#travel">Luồng Travel</a><a href="#diem-cham">Kế hoạch điểm chạm</a><a href="#nang-cap">Mua gì, mời gì tiếp</a><a href="#bam-duoi">Quảng cáo bám đuổi</a><a href="#do">Đo lường</a><a href="#khieu-nai">Khiếu nại</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tu-dong">20 luồng tự động</a><a href="#thieu">Chỗ còn thiếu</a><a href="#mo-sau">5 dịch vụ mở sau</a>
+  <a href="#tong">Biểu đồ</a><a href="#giai-doan">12 giai đoạn</a><a href="#thang">Thang sản phẩm</a><a href="#qua">Quà miễn phí</a><a href="#travel">Luồng Travel</a><a href="#diem-cham">Kế hoạch điểm chạm</a><a href="#nang-cap">Mua gì, mời gì tiếp</a><a href="#bam-duoi">Quảng cáo bám đuổi</a><a href="#do">Đo lường</a><a href="#khieu-nai">Khiếu nại</a><a href="#gioi-thieu">Giới thiệu</a><a href="#tu-dong">20 luồng tự động</a><a href="#thieu">Chỗ còn thiếu</a><a href="#mo-sau">5 dịch vụ mở sau</a>
 </div></nav>
 
 <main class="wrap">
 
 <section class="phan" id="tong">
-  <h2>Bản đồ tổng: toàn bộ hành trình của một khách trên một hình</h2>
-  <p class="dan">Đọc từ trên xuống. Mỗi tầng là một chặng, các ô trong tầng là từng lần mình chạm vào khách theo thứ tự thời gian. Dòng "Đo" cuối mỗi tầng là con số phải theo dõi. Đường xanh bên phải là vòng quay: khách hài lòng mang khách mới về lại tầng 1.</p>
-  <p class="chu-giai"><span>Ô viền xanh: trụ cột năm 2027.</span><span>Ô vàng: chỗ rẽ hoặc bậc cao cấp.</span><span>Ô viền đứt: em đề xuất, 14 tệp chưa có.</span><span>Ô mờ: mở sau.</span></p>
-  <div class="bando" role="img" aria-label="Bản đồ mười một tầng: nguồn khách, quà miễn phí, kho dữ liệu khách hàng, nuôi dưỡng ba mươi ngày, tư vấn báo giá, mua tour theo thang sản phẩm, trước chuyến, trong chuyến, sau chuyến, Trip Club và mua tiếp, giới thiệu khách mới quay lại tầng một.">
+  <h2>Biểu đồ hành trình khách: bấm vào từng chặng để xem luồng</h2>
+  <p class="dan">Khách đi theo mũi tên từ chặng 1 đến chặng 11, rồi mang khách mới quay lại chặng 1. Bấm vào một ô, luồng chi tiết của chặng đó hiện ngay bên dưới: từng lần chạm, chỗ rẽ, con số phải đo.</p>
+  <div class="vd" role="group" aria-label="Mười một chặng của hành trình khách"><button type="button" class="n n1 " data-k="1" aria-pressed="false" aria-controls="chi-tiet"><i>1</i><strong>Nguồn khách</strong><small>người lạ thấy mình</small></button><button type="button" class="n n2 tru" data-k="2" aria-pressed="false" aria-controls="chi-tiet"><i>2</i><strong>Quà miễn phí</strong><small>để lại email, Zalo</small></button><button type="button" class="n n3 " data-k="3" aria-pressed="false" aria-controls="chi-tiet"><i>3</i><strong>CRM</strong><small>một mã mỗi khách</small></button><button type="button" class="n n4 " data-k="4" aria-pressed="false" aria-controls="chi-tiet"><i>4</i><strong>Nuôi dưỡng 30 ngày</strong><small>9 tin email, Zalo</small></button><button type="button" class="n n5 " data-k="5" aria-pressed="false" aria-controls="chi-tiet"><i>5</i><strong>Tư vấn, báo giá</strong><small>theo dõi 1, 3, 7 ngày</small></button><button type="button" class="n n6 tru" data-k="6" aria-pressed="false" aria-controls="chi-tiet"><i>6</i><strong>Mua tour</strong><small>thang 5 bậc</small></button><button type="button" class="n n7 " data-k="7" aria-pressed="false" aria-controls="chi-tiet"><i>7</i><strong>Trước chuyến</strong><small>4 lần nhắc</small></button><button type="button" class="n n8 " data-k="8" aria-pressed="false" aria-controls="chi-tiet"><i>8</i><strong>Trong chuyến</strong><small>Trip Care đồng hành</small></button><button type="button" class="n n9 " data-k="9" aria-pressed="false" aria-controls="chi-tiet"><i>9</i><strong>Sau chuyến</strong><small>khảo sát, khiếu nại</small></button><button type="button" class="n n10 " data-k="10" aria-pressed="false" aria-controls="chi-tiet"><i>10</i><strong>Trip Club, mua tiếp</strong><small>mời lại theo mốc</small></button><button type="button" class="n n11 " data-k="11" aria-pressed="false" aria-controls="chi-tiet"><i>11</i><strong>Giới thiệu</strong><small>mã riêng, thưởng</small></button><button type="button" class="n lap" data-k="1" aria-controls="chi-tiet"><strong>↺ Vòng quay</strong><small>khách mới về lại chặng 1</small></button></div>
+  <p class="chu-giai"><span>Số có vòng xanh: trụ cột năm 2027.</span><span>Ô vàng: chỗ rẽ hoặc bậc cao cấp.</span><span>Ô viền đứt: em đề xuất, 14 tệp chưa có.</span><span>Ô mờ: mở sau.</span></p>
+  <div class="bando" id="chi-tiet" aria-live="polite">
     <span class="vong">khách hài lòng mang khách mới quay lại</span>
 
-    <div class="tang dau"><header><b>1 · NGUỒN KHÁCH</b><span>người lạ thấy Trip Xin Chào</span></header>
+    <div id="tang-1" class="tang dau"><header><b>1 · NGUỒN KHÁCH</b><span>người lạ thấy Trip Xin Chào</span></header>
       <ol class="chuoi"><li class="roi"><span>Google và SEO</span></li><li class="roi"><span>Facebook</span></li><li class="roi"><span>TikTok</span></li><li class="roi"><span>YouTube</span></li><li class="roi"><span>Đối tác</span></li><li class="roi dx"><span>Quảng cáo bám đuổi<small>người đã ghé trang</small></span></li><li class="roi x"><span>Khách cũ giới thiệu</span></li></ol>
       <p class="do-gi"><b>Đo:</b> lượt xem, tỷ lệ bấm, chi phí mỗi lead ≤ 17.000 đ</p></div>
     <div class="xuong">xem nội dung, bấm vào trang tour</div>
 
-    <div class="tang chinh"><header><b>2 · QUÀ MIỄN PHÍ</b><span>khách chọn một quà, điền tên, email hoặc Zalo, đồng ý nhận tin</span></header>
+    <div id="tang-2" class="tang chinh"><header><b>2 · QUÀ MIỄN PHÍ</b><span>khách chọn một quà, điền tên, email hoặc Zalo, đồng ý nhận tin</span></header>
       <ol class="chuoi"><li class="roi x"><span>Trip Passport Free<small>trợ lý hành trình</small></span></li><li class="roi x"><span>Trip Planner<small>lịch trình sơ bộ</small></span></li><li class="roi"><span>Cẩm nang Sa Pa</span></li><li class="roi"><span>Cẩm nang Hà Khẩu</span></li><li class="roi"><span>Cẩm nang Vân Nam</span></li><li class="roi"><span>Máy tính ngân sách</span></li></ol>
       <p class="do-gi"><b>Đo:</b> tỷ lệ để lại thông tin = lead ÷ lượt vào trang</p></div>
     <div class="xuong">khách trở thành lead</div>
 
-    <div class="tang kho"><header><b>3 · MỘT KHO DỮ LIỆU CHUNG</b></header>
+    <div id="tang-3" class="tang kho"><header><b>3 · MỘT KHO DỮ LIỆU CHUNG</b></header>
       <p class="ten">CRM: mỗi khách một mã, một lịch sử, dùng chung cho cả sáu dịch vụ</p>
       <p class="do-gi"><b>Đo:</b> 100% lead vào CRM · biết khách đến từ kênh nào</p></div>
     <div class="xuong">tự động gửi quà, bắt đầu chuỗi chăm sóc</div>
 
-    <div class="tang"><header><b>4 · NUÔI DƯỠNG 30 NGÀY</b><span>email và Zalo · tối đa 2 tin quảng cáo mỗi tuần</span></header>
+    <div id="tang-4" class="tang"><header><b>4 · NUÔI DƯỠNG 30 NGÀY</b><span>email và Zalo · tối đa 2 tin quảng cáo mỗi tuần</span></header>
       <ol class="chuoi"><li><span>Ngay<small>gửi quà đã chọn</small></span></li><li><span>Sau 2 giờ<small>hỏi ngày đi, số người, ngân sách</small></span></li><li><span>Ngày 1<small>điểm đến phù hợp</small></span></li><li><span>Ngày 3<small>hình thật, hồ sơ đối tác</small></span></li><li><span>Ngày 5<small>ba phương án ngân sách</small></span></li><li><span>Ngày 7<small>hỏi đáp hay gặp</small></span></li><li><span>Ngày 10<small>tour cụ thể, lịch khởi hành</small></span></li><li><span>Ngày 14<small>gói nhỏ hơn</small></span></li><li><span>Ngày 30<small>nội dung theo mùa</small></span></li></ol>
       <p class="re-do"><b>Chưa mua sau 30 ngày:</b> mỗi tháng một tin theo mùa. Khách từ chối hoặc huỷ nhận tin thì dừng.</p>
       <p class="do-gi"><b>Đo:</b> trả lời khách ≤ 5 phút · tỷ lệ mở, bấm từng tin · tỷ lệ xin báo giá</p></div>
     <div class="xuong">khách trả lời, hỏi giá, hoặc đủ điểm lead nóng</div>
 
-    <div class="tang"><header><b>5 · TƯ VẤN VÀ BÁO GIÁ</b><span>tư vấn viên · gọi điện, Zalo</span></header>
+    <div id="tang-5" class="tang"><header><b>5 · TƯ VẤN VÀ BÁO GIÁ</b><span>tư vấn viên · gọi điện, Zalo</span></header>
       <ol class="chuoi"><li><span>Tư vấn riêng, gửi báo giá<small>bản dễ chia sẻ cho người thân</small></span></li><li class="dx"><span>Sau 1 ngày<small>hỏi thăm</small></span></li><li class="dx"><span>Sau 3 ngày<small>gỡ đúng lý do chưa mua</small></span></li><li class="dx"><span>Sau 7 ngày<small>mời gói thấp hơn</small></span></li><li class="v"><span>Đồng ý mua?</span></li></ol>
       <p class="re-do"><b>Chưa:</b> ghi lý do (giá, chưa tin, lịch, thủ tục, thời tiết, người thân, so sánh, chưa cần), đưa về tầng 4.</p>
       <p class="do-gi"><b>Đo:</b> tỷ lệ chốt 6,5% → 9% · khách mỗi đơn 2,1 → 2,5 · lý do chưa mua</p></div>
     <div class="xuong">thanh toán</div>
 
-    <div class="tang chinh"><header><b>6 · MUA TOUR</b><span>thang sản phẩm Trip Travel · mời lên, mời xuống, bán kèm</span></header>
+    <div id="tang-6" class="tang chinh"><header><b>6 · MUA TOUR</b><span>thang sản phẩm Trip Travel · mời lên, mời xuống, bán kèm</span></header>
       <ol class="chuoi"><li><span>Mua thử<small>Hà Khẩu, Sapa Day · 490–990 nghìn</small></span></li><li><span>Sa Pa Cuối Tuần<small>1,89 triệu</small></span></li><li class="x"><span>Sa Pa Trọn Vẹn<small>3,5 triệu</small></span></li><li class="x"><span>ANKAVILO<small>4,99 triệu</small></span></li><li class="v"><span>Signature<small>6–30 triệu</small></span></li></ol>
       <ol class="chuoi"><li class="roi mo"><span>Local</span></li><li class="roi mo"><span>Stay</span></li><li class="roi mo"><span>Food</span></li><li class="roi mo"><span>Bike</span></li><li class="roi mo"><span>Car</span></li></ol>
       <p class="do-gi"><b>Đo:</b> tỷ lệ thanh toán xong · tỷ lệ đơn mời lên, mời xuống, bán kèm · lãi đóng góp mỗi đơn</p></div>
     <div class="xuong">nhận mã đặt chỗ, vào Trip Club</div>
 
-    <div class="tang"><header><b>7 · TRƯỚC CHUYẾN</b><span>Trip Care · tin giao dịch qua Zalo, email</span></header>
+    <div id="tang-7" class="tang"><header><b>7 · TRƯỚC CHUYẾN</b><span>Trip Care · tin giao dịch qua Zalo, email</span></header>
       <ol class="chuoi"><li><span>Ngay khi trả tiền<small>mã đặt chỗ, quyền lợi, người phụ trách</small></span></li><li><span>Trước 7 ngày<small>hành lý, giấy tờ</small></span></li><li><span>Trước 3 ngày<small>mời bán kèm: xe riêng, nhà hàng</small></span></li><li><span>Trước 1 ngày<small>giờ đón, điểm đón, phương án thời tiết</small></span></li></ol>
       <p class="do-gi"><b>Đo:</b> tỷ lệ mua thêm · huỷ, hoàn ≤ 8%</p></div>
     <div class="xuong">khởi hành</div>
 
-    <div class="tang"><header><b>8 · TRONG CHUYẾN</b><span>Trip Care và đối tác lữ hành · không gửi quảng cáo</span></header>
+    <div id="tang-8" class="tang"><header><b>8 · TRONG CHUYẾN</b><span>Trip Care và đối tác lữ hành · không gửi quảng cáo</span></header>
       <ol class="chuoi"><li><span>Quà chào mừng<small>15.000–30.000 đ mỗi khách</small></span></li><li><span>Một đầu mối hỗ trợ<small>gợi ý bản địa, xử lý sự cố</small></span></li><li><span>Bất ngờ dịp riêng<small>sinh nhật, chuyến xuất ngoại đầu</small></span></li></ol>
       <p class="do-gi"><b>Đo:</b> chuyến đúng cam kết ≥ 98% · thời gian phản hồi sự cố</p></div>
     <div class="xuong">về nhà</div>
 
-    <div class="tang"><header><b>9 · SAU CHUYẾN</b><span>Trip Care</span></header>
+    <div id="tang-9" class="tang"><header><b>9 · SAU CHUYẾN</b><span>Trip Care</span></header>
       <ol class="chuoi"><li><span>Sau 1 ngày<small>cảm ơn, khảo sát 5 câu</small></span></li><li class="v"><span>Hài lòng?</span></li><li><span>Sau 2–3 ngày<small>album kỷ niệm, xin đánh giá</small></span></li></ol>
       <p class="re-do"><b>Không hài lòng:</b> luồng khiếu nại (5 phút, 30 phút, 2 giờ, 24 giờ), dừng mọi tin bán hàng đến khi khách xác nhận đã ổn.</p>
       <p class="do-gi"><b>Đo:</b> hài lòng ≥ 95% · NPS ≥ 70 · vượt mong đợi ≥ 30% · số đánh giá</p></div>
     <div class="xuong">khách hài lòng</div>
 
-    <div class="tang"><header><b>10 · TRIP CLUB VÀ MUA TIẾP</b><span>tích điểm, mời theo hai tuyến nâng cấp</span></header>
+    <div id="tang-10" class="tang"><header><b>10 · TRIP CLUB VÀ MUA TIẾP</b><span>tích điểm, mời theo hai tuyến nâng cấp</span></header>
       <ol class="chuoi"><li><span>Sau 3–7 ngày<small>đặc sản hợp chuyến đi, khi Local mở</small></span></li><li><span>Sau 30–90 ngày<small>chuyến kế tiếp, bậc cao hơn</small></span></li><li><span>Sinh nhật<small>lời chúc</small></span></li><li><span>Tròn 1 năm<small>kỷ niệm chuyến đi</small></span></li><li class="dx"><span>6 và 12 tháng im lặng<small>mời trở lại</small></span></li></ol>
       <p class="do-gi"><b>Đo:</b> tỷ lệ mua lại · tiền mỗi khách qua các lần mua</p></div>
     <div class="xuong">khách muốn kể cho người khác</div>
 
-    <div class="tang cuoi"><header><b>11 · GIỚI THIỆU</b><span>Trip Friends</span></header>
+    <div id="tang-11" class="tang cuoi"><header><b>11 · GIỚI THIỆU</b><span>Trip Friends</span></header>
       <ol class="chuoi"><li><span>Sau 3–7 ngày<small>nhận mã riêng</small></span></li><li><span>Gửi cho bạn bè<small>mã có hiệu lực 30 ngày</small></span></li><li><span>Bạn đi xong chuyến<small>kiểm tra hợp lệ, đối soát</small></span></li><li class="x"><span>Cả hai nhận quyền lợi<small>tour: 120.000 đ mỗi đơn, thử nghiệm</small></span></li></ol>
       <p class="do-gi"><b>Đo:</b> tỷ lệ gửi mã · khách mới qua giới thiệu, hướng tới 15%</p></div>
   </div>
-  <p class="dan">Chi tiết từng tầng (kênh, nội dung, ai làm) nằm ở các phần bên dưới.</p>
+  
+  </div>
+  <div class="dieu-huong"><button type="button" id="truoc">← Chặng trước</button><button type="button" id="sau">Chặng sau →</button></div>
 </section>
 
 <section class="phan" id="giai-doan">
@@ -653,6 +697,23 @@ const L=['Lúc nào','Kênh','Gửi hoặc làm gì','Lời mời','Ai làm','Đ
 document.getElementById('dc').innerHTML=G.map(g=>`<div class="gdoan" style="margin-top:14px"><h3>${g.t}<small>${g.p}</small></h3><div class="bang"><table class="dc"><thead><tr>${L.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+
  g.r.map(r=>`<tr><td data-l="${L[0]}"><span class="ma">${r[0]}</span>${r[1]}</td><td data-l="${L[1]}" class="kenh">${r[2]}</td><td data-l="${L[2]}">${r[3]}</td><td data-l="${L[3]}">${r[4]}</td><td data-l="${L[4]}">${r[5]}</td><td data-l="${L[5]}">${r[6]}</td></tr>`).join('')+
  `</tbody></table></div><p class="thoat">${g.x}</p></div>`).join('');
+
+const CT={1:['A1','A2','A3'],4:['B1','B2','B3','B4','B5','B6','B7','B8','B9'],5:['C1','C2','C3','C4','C5'],7:['D1','D2','D3','D4'],8:['E1','E2','E3'],9:['F1','F2','F3'],10:['F5','F6','F7','G1','G2','G3'],11:['F4']};
+const LK={2:['#qua','Xem bảng 6 quà miễn phí và lời mời tiếp theo'],6:['#thang','Xem thang sản phẩm: mời lên, mời xuống, bán kèm'],9:['#khieu-nai','Xem luồng khiếu nại đầy đủ'],10:['#nang-cap','Xem hai tuyến nâng cấp'],11:['#gioi-thieu','Xem luồng giới thiệu đầy đủ'],3:['#do','Xem sáu thứ phải cài trước khi đo được']};
+const TAT=Object.fromEntries(G.flatMap(g=>g.r.map(r=>[r[0],r])));
+for(let k=1;k<=11;k++){const el=document.getElementById('tang-'+k);if(!el)continue;let h='';
+ if(CT[k])h+=`<h4>Từng lần chạm trong chặng này</h4><div class="bang"><table class="dc"><thead><tr>${L.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`+CT[k].map(c=>{const r=TAT[c];return `<tr><td data-l="${L[0]}"><span class="ma">${r[0]}</span>${r[1]}</td><td data-l="${L[1]}" class="kenh">${r[2]}</td><td data-l="${L[2]}">${r[3]}</td><td data-l="${L[3]}">${r[4]}</td><td data-l="${L[4]}">${r[5]}</td><td data-l="${L[5]}">${r[6]}</td></tr>`}).join('')+'</tbody></table></div>';
+ if(LK[k])h+=`<p><a href="${LK[k][0]}">${LK[k][1]} ↓</a></p>`;
+ el.insertAdjacentHTML('beforeend','<div class="ct">'+h+'</div>');}
+let HT=1;
+function chon(k,cuon){HT=k;document.querySelectorAll('.vd .n[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===k)));
+ document.querySelectorAll('.bando .tang').forEach(t=>t.classList.toggle('hien',t.id==='tang-'+k));
+ document.getElementById('truoc').disabled=k===1;document.getElementById('sau').textContent=k===11?'Về chặng 1 ↺':'Chặng sau →';
+ if(cuon){const c=document.getElementById('chi-tiet');const r=c.getBoundingClientRect();if(r.top>innerHeight*0.6||r.top<0)c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'});}}
+document.querySelectorAll('.vd .n').forEach(b=>b.addEventListener('click',()=>chon(+b.dataset.k,true)));
+document.getElementById('truoc').addEventListener('click',()=>chon(Math.max(1,HT-1)));
+document.getElementById('sau').addEventListener('click',()=>chon(HT===11?1:HT+1));
+chon(1);
 const D=[
  ['Thu hút','Tỷ lệ bấm quảng cáo','lượt bấm ÷ lượt hiển thị','lấy mốc 30 ngày','Trình quản lý quảng cáo','Hằng tuần','Marketing'],
  ['Thu hút','Tỷ lệ để lại thông tin','lead ÷ lượt vào trang tour','lấy mốc 30 ngày','Google Analytics','Hằng tuần','Marketing'],
