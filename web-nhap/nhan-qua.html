@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhận cẩm nang miễn phí — Trip Xin Chào</title>
+<meta name="description" content="Cẩm nang chuẩn bị chuyến đi Sa Pa và Vân Nam.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=0812a">
+<link rel="stylesheet" href="css/cao-cap.css?v=0812a">
+<link rel="stylesheet" href="css/sang.css?v=0912b">
+<link rel="stylesheet" href="css/ban-hang.css?v=1112a">
+</head>
+<body>
+<main id="noi-dung" class="khung">
+  <section class="phan" style="padding-top:26px">
+    <div class="dau-phan"><p class="nhan">Quà miễn phí</p><h1 id="h-qua">Cẩm nang Sa Pa: <em>chuẩn bị gì, đi đâu, tốn bao nhiêu</em></h1><p>[Ba dòng nói khách nhận được gì: danh sách hành lý, lịch trình mẫu, phương án khi trời mưa]</p></div>
+    <p class="bh-nhap">Bản nháp: bố cục và đường nối đã chạy, nội dung trong ngoặc vuông chờ mẫu của chị.</p>
+    <div class="luoi-o" style="margin-top:18px">
+      <div class="o"><h2>Bạn nhận được</h2><ul><li>[Mục 1]</li><li>[Mục 2]</li><li>[Mục 3]</li></ul><p class="bh-tin">Tụi mình không gọi điện khi bạn chưa cho phép, và không nhắn quá 2 tin mỗi tuần.</p></div>
+      <div class="o rong"><h2>Gửi cẩm nang cho tôi</h2>
+      <form class="bieu-mau" id="f" novalidate><div class="truong"><label for="ten">Tên gọi <span aria-hidden="true">*</span></label><input id="ten" name="ten" autocomplete="given-name" required><span class="loi" data-loi="ten" role="alert" hidden>Cho mình xin tên để tiện xưng hô.</span></div><div class="truong"><label for="sdt">Số điện thoại hoặc Zalo <span aria-hidden="true">*</span></label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required><span class="goi">Chỉ dùng để trả lời yêu cầu này.</span><span class="loi" data-loi="sdt" role="alert" hidden>Số điện thoại gồm 9 đến 11 chữ số.</span></div><div class="truong"><label for="em">Email</label><input id="em" name="em" type="email" inputmode="email" autocomplete="email"><span class="goi">Không bắt buộc. Có email thì bạn nhận được thư xác nhận.</span><span class="loi" data-loi="em" role="alert" hidden>Email chưa đúng dạng.</span></div><div class="bh-ba"><div class="truong"><label for="nd">Dự định đi khi nào</label><select id="nd" name="nd"><option>Chưa rõ</option><option>Trong tháng này</option><option>Tháng sau</option><option>Dịp Tết</option><option>Mùa hè</option></select></div><div class="truong"><label for="sn">Mấy người đi</label><select id="sn" name="sn"><option value="">Chưa rõ</option><option>1–2 người</option><option>3–5 người</option><option>Trên 5 người</option></select></div><div class="truong"><label for="ns">Ngân sách mỗi người</label><select id="ns" name="ns"><option value="">Chưa rõ</option><option>Dưới 2 triệu</option><option>2–4 triệu</option><option>4–7 triệu</option><option>Trên 7 triệu</option></select></div></div><div class="truong"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="dy" name="dy" required style="width:22px;min-height:22px;height:22px;flex:none;margin-top:2px"><span>Tôi đồng ý nhận cẩm nang và tư vấn từ Trip Xin Chào qua số và email trên. Có thể ngừng bất cứ lúc nào. <span aria-hidden="true">*</span></span></label><span class="loi" data-loi="dy" role="alert" hidden>Cần đánh dấu đồng ý thì tụi mình mới được liên hệ.</span></div><p><button class="nut chinh" type="submit">Nhận cẩm nang</button></p><p class="bao" data-bao role="status" hidden></p></form></div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=0812a"></script>
+<script src="js/ui.js?v=0812c"></script>
+<script src="js/lead.js?v=1112a"></script>
+<script>
+SG.khung('');
+var QUA = { 'cam-nang-sa-pa': 'Cẩm nang Sa Pa', 'cam-nang-ha-khau': 'Cẩm nang Hà Khẩu', 'cam-nang-van-nam': 'Cẩm nang Vân Nam' };
+var qua = QUA[TXC.q.get('qua')] ? TXC.q.get('qua') : 'cam-nang-sa-pa';
+if (qua !== 'cam-nang-sa-pa') document.getElementById('h-qua').textContent = QUA[qua];
+TXC.gan(document.getElementById('f'), { loai: 'nhan_qua', tuyen: QUA[qua], ma: qua });
+</script>
+</body>
+</html>

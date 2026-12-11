@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xin giữ chỗ — Trip Xin Chào</title>
+<meta name="description" content="Gửi yêu cầu giữ chỗ, người thật xác nhận rồi mới thanh toán.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=0812a">
+<link rel="stylesheet" href="css/cao-cap.css?v=0812a">
+<link rel="stylesheet" href="css/sang.css?v=0912b">
+<link rel="stylesheet" href="css/ban-hang.css?v=1112a">
+</head>
+<body>
+<main id="noi-dung" class="khung">
+  <section class="phan" style="padding-top:26px">
+    <div class="dau-phan"><p class="nhan">Giữ chỗ</p><h1 id="h-gc">Xin giữ chỗ</h1><p>Bạn gửi yêu cầu, người thật xác nhận còn chỗ với đối tác rồi mới gửi hướng dẫn thanh toán. Chưa thu tiền ở bước này.</p></div>
+    <p class="bh-nhap">Bản nháp: bố cục và đường nối đã chạy, nội dung trong ngoặc vuông chờ mẫu của chị.</p>
+    <div class="luoi-o" style="margin-top:18px">
+      <div class="o"><h2>Thanh toán thế nào</h2><p>[Đặt cọc bao nhiêu, chuyển cho pháp nhân nào]</p><h3>Đổi và huỷ</h3><p>[Mốc ngày và mức phí]</p></div>
+      <div class="o rong"><h2>Thông tin người đại diện</h2>
+      <form class="bieu-mau" id="f" novalidate><div class="truong"><label for="ten">Tên gọi <span aria-hidden="true">*</span></label><input id="ten" name="ten" autocomplete="given-name" required><span class="loi" data-loi="ten" role="alert" hidden>Cho mình xin tên để tiện xưng hô.</span></div><div class="truong"><label for="sdt">Số điện thoại hoặc Zalo <span aria-hidden="true">*</span></label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required><span class="goi">Chỉ dùng để trả lời yêu cầu này.</span><span class="loi" data-loi="sdt" role="alert" hidden>Số điện thoại gồm 9 đến 11 chữ số.</span></div><div class="truong"><label for="em">Email</label><input id="em" name="em" type="email" inputmode="email" autocomplete="email"><span class="goi">Không bắt buộc. Có email thì bạn nhận được thư xác nhận.</span><span class="loi" data-loi="em" role="alert" hidden>Email chưa đúng dạng.</span></div><div class="truong"><label for="nd">Ngày muốn đi</label><input id="nd" name="nd" type="date"></div><div class="truong"><label for="sn">Mấy người đi</label><select id="sn" name="sn"><option value="">Chưa rõ</option><option>1–2 người</option><option>3–5 người</option><option>Trên 5 người</option></select></div><div class="truong"><label for="gc">Điều cần lưu ý</label><textarea id="gc" name="gc" placeholder="Có trẻ nhỏ, người lớn tuổi, ăn chay…"></textarea></div><div class="truong"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="dy" name="dy" required style="width:22px;min-height:22px;height:22px;flex:none;margin-top:2px"><span>Tôi đã đọc điều kiện đổi huỷ và đồng ý để Trip Xin Chào liên hệ xác nhận. <span aria-hidden="true">*</span></span></label><span class="loi" data-loi="dy" role="alert" hidden>Cần đánh dấu đồng ý thì tụi mình mới được liên hệ.</span></div><p><button class="nut chinh" type="submit">Gửi yêu cầu giữ chỗ</button></p><p class="bao" data-bao role="status" hidden></p></form></div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=0812a"></script>
+<script src="js/ui.js?v=0812c"></script>
+<script src="js/lead.js?v=1112a"></script>
+<script>
+SG.khung('');
+var ma = TXC.q.get('ma') || '';
+TXC.layTour().then(function (ds) {
+  var t = ds.filter(function (x) { return x.ma === ma; })[0];
+  if (t) document.getElementById('h-gc').textContent = 'Xin giữ chỗ: ' + t.ten;
+  TXC.gan(document.getElementById('f'), { loai: 'giu_cho', tuyen: t ? t.ten : '', ma: ma });
+});
+</script>
+</body>
+</html>

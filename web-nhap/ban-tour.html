@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hành trình — Trip Xin Chào</title>
+<meta name="description" content="Giá, quyền lợi, lịch trình và cách giữ chỗ.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=0812a">
+<link rel="stylesheet" href="css/cao-cap.css?v=0812a">
+<link rel="stylesheet" href="css/sang.css?v=0912b">
+<link rel="stylesheet" href="css/ban-hang.css?v=1112a">
+</head>
+<body class="co-bia">
+<main id="noi-dung">
+  <section class="bia-lon thap" aria-labelledby="h-chinh">
+    <img src="anh/o-quy-ho/766245324085337999.jpg" alt="Ruộng bậc thang mùa lúa chín ở Sa Pa" fetchpriority="high">
+    <div class="khung trong">
+      <p class="nhan" id="t-thoi">Hành trình</p>
+      <h1 id="h-chinh">Đang tải…</h1>
+      <p class="loi">[Một câu nói rõ chuyến này dành cho ai và được gì]</p>
+      <div class="hang-nut"><a class="nut chinh" href="#dang-ky">Kiểm tra lịch khởi hành</a><a class="nut sang" id="l-gc" href="giu-cho.html">Xin giữ chỗ</a><a class="nut sang" id="l-lich" href="tour.html">Xem lịch trình từng ngày</a></div>
+    </div>
+  </section>
+  <div class="dai-tc"></div>
+  <section class="phan"><div class="khung">
+    <p class="bh-nhap">Bản nháp: bố cục và đường nối đã chạy, nội dung trong ngoặc vuông chờ mẫu của chị.</p>
+    <div class="bh-hai" style="margin-top:18px">
+      <div class="bh-cot">
+        <div class="bh-o"><h3>Giá đã gồm</h3><ul><li>[xe, phòng hạng nào, bữa ăn, vé tham quan]</li></ul></div>
+        <div class="bh-o"><h3>Giá chưa gồm</h3><ul><li>[chi tiêu cá nhân, phụ thu nếu có]</li></ul></div>
+        <div class="bh-o"><h3>Lịch trình tóm tắt</h3><ul><li>[Ngày 1]</li><li>[Ngày 2]</li><li>[Ngày 3, có phương án khi trời mưa]</li></ul></div>
+        <div class="bh-o"><h3>Ai tổ chức chuyến này</h3><p>[Tên đối tác lữ hành, số giấy phép, ngày Trip Xin Chào kiểm tra hồ sơ]</p></div>
+        <div class="bh-o"><h3>Đổi và huỷ</h3><p>[Bảng mốc ngày và mức phí, lấy từ đối tác]</p></div>
+        <div class="bh-o"><h3>Hợp với ai</h3><p>[Trẻ nhỏ, người lớn tuổi, mức đi bộ]</p></div>
+        <div class="bh-o" id="o-giay" hidden><h3>Giấy tờ sang Trung Quốc</h3><p>[Giấy thông hành hay hộ chiếu, có ngày cập nhật. Điều kiện tuỳ hồ sơ từng khách, do người thật xác nhận.]</p></div>
+      </div>
+      <div class="bh-cot bh-dinh" id="dang-ky">
+        <div class="bh-o"><p class="nhan">Giá mỗi khách</p><p class="bh-gia" id="t-gia">—</p><p class="bh-tin" id="t-ghi"></p></div>
+        <div class="bh-o"><h3>Kiểm tra lịch khởi hành</h3><p class="bh-tin">Người thật trả lời trong giờ làm việc. Chưa thu tiền ở bước này.</p>
+        <form class="bieu-mau" id="f" novalidate><div class="truong"><label for="ten">Tên gọi <span aria-hidden="true">*</span></label><input id="ten" name="ten" autocomplete="given-name" required><span class="loi" data-loi="ten" role="alert" hidden>Cho mình xin tên để tiện xưng hô.</span></div><div class="truong"><label for="sdt">Số điện thoại hoặc Zalo <span aria-hidden="true">*</span></label><input id="sdt" name="sdt" type="tel" inputmode="tel" autocomplete="tel" required><span class="goi">Chỉ dùng để trả lời yêu cầu này.</span><span class="loi" data-loi="sdt" role="alert" hidden>Số điện thoại gồm 9 đến 11 chữ số.</span></div><div class="truong"><label for="em">Email</label><input id="em" name="em" type="email" inputmode="email" autocomplete="email"><span class="goi">Không bắt buộc. Có email thì bạn nhận được thư xác nhận.</span><span class="loi" data-loi="em" role="alert" hidden>Email chưa đúng dạng.</span></div><div class="truong"><label for="nd">Dự định đi khi nào</label><select id="nd" name="nd"><option>Chưa rõ</option><option>Trong tháng này</option><option>Tháng sau</option><option>Dịp Tết</option><option>Mùa hè</option></select></div><div class="truong"><label for="sn">Mấy người đi</label><select id="sn" name="sn"><option value="">Chưa rõ</option><option>1–2 người</option><option>3–5 người</option><option>Trên 5 người</option></select></div><div class="truong"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" id="dy" name="dy" required style="width:22px;min-height:22px;height:22px;flex:none;margin-top:2px"><span>Tôi đồng ý để Trip Xin Chào dùng thông tin trên để liên hệ tư vấn. <span aria-hidden="true">*</span></span></label><span class="loi" data-loi="dy" role="alert" hidden>Cần đánh dấu đồng ý thì tụi mình mới được liên hệ.</span></div><p><button class="nut chinh" type="submit">Kiểm tra lịch khởi hành</button></p><p class="bao" data-bao role="status" hidden></p></form></div>
+      </div>
+    </div>
+  </div></section>
+</main>
+<script src="js/data.js?v=0812a"></script>
+<script src="js/ui.js?v=0812c"></script>
+<script src="js/lead.js?v=1112a"></script>
+<script>
+SG.khung('');
+var ma = TXC.q.get('ma') || 'sa-pa-3n2d';
+TXC.layTour().then(function (ds) {
+  var t = ds.filter(function (x) { return x.ma === ma; })[0] || { ma: ma, ten: 'Hành trình', thoi_luong: '' };
+  document.title = t.ten + ' — Trip Xin Chào';
+  document.getElementById('h-chinh').textContent = t.ten;
+  document.getElementById('t-thoi').textContent = t.thoi_luong || 'Hành trình';
+  var coGia = t.hien && t.gia_chu;
+  document.getElementById('t-gia').textContent = coGia ? t.gia_chu : 'Liên hệ để nhận báo giá';
+  document.getElementById('t-ghi').textContent = coGia ? ((t.loai_gia === 'da_xac_nhan' ? 'Giá đối tác đã xác nhận' : 'Giá tham khảo thị trường, người thật xác nhận lại') + (t.ngay_xem ? ', xem ngày ' + t.ngay_xem.split('-').reverse().join('/') : '') + '. ' + (t.ghi_chu || '')) : '';
+  var tq = ma.indexOf('tq-') === 0;
+  document.getElementById('o-giay').hidden = !tq;
+  document.getElementById("l-gc").href = "giu-cho.html?ma=" + encodeURIComponent(ma);
+  document.getElementById('l-lich').href = tq ? 'trung-quoc.html' : 'tour.html';
+  TXC.gan(document.getElementById('f'), { loai: 'bao_gia', tuyen: t.ten, ma: ma });
+});
+</script>
+</body>
+</html>

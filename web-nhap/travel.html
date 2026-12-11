@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Các hành trình — Trip Xin Chào</title>
+<meta name="description" content="Chọn hành trình Sa Pa và Vân Nam theo số ngày và ngân sách.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=0812a">
+<link rel="stylesheet" href="css/cao-cap.css?v=0812a">
+<link rel="stylesheet" href="css/sang.css?v=0912b">
+<link rel="stylesheet" href="css/ban-hang.css?v=1112a">
+</head>
+<body>
+<main id="noi-dung" class="khung">
+  <section class="phan" style="padding-top:26px">
+    <div class="dau-phan"><p class="nhan">Trip Travel</p><h1>An tâm khám phá <em>những vùng đất mới</em></h1><p>Giá do người thật xác nhận. Tour do đối tác lữ hành đủ điều kiện tổ chức; Trip Xin Chào tư vấn, giữ chỗ và chăm sóc.</p></div>
+    <p class="bh-nhap">Bản nháp: bố cục và đường nối đã chạy, nội dung trong ngoặc vuông chờ mẫu của chị.</p>
+    <div class="bh-luoi" id="ds" style="margin-top:18px"><p>Đang lấy danh sách hành trình…</p></div>
+    <p style="margin-top:22px"><a class="nut sang" href="nhan-qua.html">Chưa biết chọn? Nhận cẩm nang miễn phí</a></p>
+  </section>
+</main>
+<script src="js/data.js?v=0812a"></script>
+<script src="js/ui.js?v=0812c"></script>
+<script src="js/lead.js?v=1112a"></script>
+<script>
+SG.khung('');
+TXC.layTour().then(function (ds) {
+  var o = document.getElementById('ds'); o.textContent = '';
+  if (!ds.length) { o.textContent = 'Chưa lấy được danh sách. Bạn tải lại trang giúp mình.'; return; }
+  ds.forEach(function (t) {
+    var a = document.createElement('a'); a.className = 'bh-the'; a.href = 'ban-tour.html?ma=' + encodeURIComponent(t.ma);
+    var n = document.createElement('p'); n.className = 'nhan'; n.textContent = t.thoi_luong || '';
+    var h = document.createElement('h3'); h.textContent = t.ten;
+    var g = document.createElement('p'); g.textContent = t.hien && t.gia_chu ? t.gia_chu + ' mỗi khách' : 'Giá: liên hệ để nhận báo giá';
+    var l = document.createElement('span'); l.className = 'bh-tin'; l.textContent = 'Xem hành trình →';
+    a.append(n, h, g, l); o.appendChild(a);
+  });
+});
+</script>
+</body>
+</html>

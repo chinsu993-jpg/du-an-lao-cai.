@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đã nhận yêu cầu — Trip Xin Chào</title>
+<meta name="description" content="Trip Xin Chào đã nhận yêu cầu của bạn.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=0812a">
+<link rel="stylesheet" href="css/cao-cap.css?v=0812a">
+<link rel="stylesheet" href="css/sang.css?v=0912b">
+<link rel="stylesheet" href="css/ban-hang.css?v=1112a">
+</head>
+<body>
+<main id="noi-dung" class="khung">
+  <section class="phan" style="padding-top:26px">
+    <div class="dau-phan"><p class="nhan">Đã nhận</p><h1 id="h-co">Cảm ơn bạn. Tụi mình đã nhận yêu cầu.</h1><p id="p-co">Người thật của Trip Xin Chào sẽ liên hệ lại qua số bạn để lại, trong giờ làm việc.</p></div>
+    <div class="luoi-o" style="margin-top:18px">
+      <div class="o"><h2>Trong lúc chờ</h2><p><a class="nut chinh" href="travel.html">Xem các hành trình</a></p><p><a class="nut sang" href="tour.html">Xem lộ trình Sa Pa từng ngày</a></p></div>
+      <div class="o"><h2>Cần trả lời ngay?</h2><p>Bấm nút <b>Hỗ trợ</b> ở góc dưới bên phải để hỏi trợ lý hoặc nhắn Zalo.</p><p><button class="nut reu" type="button" data-ho-tro>Mở hỗ trợ</button></p></div>
+    </div>
+  </section>
+</main>
+<script src="js/data.js?v=0812a"></script>
+<script src="js/ui.js?v=0812c"></script>
+<script src="js/lead.js?v=1112a"></script>
+<script>
+SG.khung('');
+var v = null; try { v = JSON.parse(sessionStorage.getItem('txc-vua-gui') || 'null'); } catch (e) { v = null; }
+if (v) {
+  if (v.ten) document.getElementById('h-co').textContent = 'Cảm ơn ' + v.ten + '. Tụi mình đã nhận yêu cầu.';
+  var c = { nhan_qua: 'Cẩm nang sẽ được gửi qua Zalo' + (v.co_email ? ' và email' : '') + ' bạn để lại.', giu_cho: 'Người thật sẽ xác nhận còn chỗ với đối tác rồi gửi bạn hướng dẫn thanh toán.' }[v.loai];
+  if (c) document.getElementById('p-co').textContent = c + ' Tụi mình làm việc trong giờ hành chính.';
+}
+</script>
+</body>
+</html>
