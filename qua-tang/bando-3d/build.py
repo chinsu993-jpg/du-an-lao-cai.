@@ -104,10 +104,10 @@ p3=f'''<section class="pg">
 <div class="abs" style="left:100px;top:76px">{tag('ĐIỂM 1 · 2 · 3')}<h1 class="h1" style="margin-top:12px;font-size:100px">Thị trấn<br>trong sương</h1><div class="script" style="font-size:58px;color:{R}">đi bộ là tới</div></div>
 <div class="abs facts" style="left:760px;top:96px">
 <div><b>1.500–1.600 m</b><span>Độ cao thị trấn so với mực nước biển</span></div><div><b>Tháng 9–11 · 3–5</b><span>Trời trong, dễ đi, dễ chụp</span></div><div><b>Sáng sớm</b><span>Sương còn, người chưa đông</span></div></div>
-{rp('thi-tran-1','position:absolute;left:100px;top:480px;width:400px;height:470px',-4,cap(1,'Nhà thờ đá','Đứng chéo góc sân, lấy trọn tháp chuông'))}
+{rp('ck2-nhatho','position:absolute;left:100px;top:480px;width:400px;height:470px',-4,cap(1,'Nhà thờ đá','Đứng chéo góc sân, lấy trọn tháp chuông'))}
 {rp('ho-sa-pa-2','position:absolute;left:540px;top:400px;width:560px;height:370px',3,cap(2,'Hồ Sa Pa','Bờ phía đông, lúc mặt nước lặng'))}
 {rp('ham-rong-4','position:absolute;left:1130px;top:430px;width:400px;height:500px',-3,cap(3,'Núi Hàm Rồng','Sân Mây: ngồi nghiêng, lấy nền mây'))}
-{rp('cho-dem-1','position:absolute;left:1560px;top:400px;width:300px;height:400px',5,cap('★','Chợ đêm','Đồ nướng, thổ cẩm, từ chập tối'))}
+{rp('ck2-chodem','position:absolute;left:1560px;top:400px;width:300px;height:400px',5,cap('★','Chợ đêm','Đồ nướng, thổ cẩm, từ chập tối'))}
 <div class="abs tip" style="left:560px;top:820px;width:540px">Ba điểm này nằm gần nhau. Một buổi chiều đi bộ là đủ, không cần thuê xe.</div>
 {foot(3,True)}</section>'''
 
@@ -122,7 +122,7 @@ p4=f'''<section class="pg">
 <h1 class="h1" style="font-size:84px;margin-top:-6px">Fansipan</h1>
 </div>
 <div class="abs" style="left:1020px;top:500px;display:flex;gap:18px;align-items:center">
-{rp('ga-cap-treo-3','width:250px;height:200px',-3)}{rp('fansipan-2','width:190px;height:230px',3)}</div>
+{rp('ck2-cotmoc','width:250px;height:230px',-3)}{rp('ck2-thap','width:190px;height:250px',3)}</div>
 <div class="abs" style="left:1500px;top:400px;width:370px">{note('Góc chụp',['Cột mốc inox: xếp hàng trước 9 giờ','Cột cờ: đứng thấp, lấy trời','Đại tượng Phật: chụp từ bậc dưới'],rot=3)}</div>
 <div class="abs row3" style="left:1000px;top:800px;width:860px">
 <div><b>Lạnh hơn 8–10°C</b><span>so với thị trấn. Mang áo gió, găng tay.</span></div>
@@ -147,7 +147,7 @@ p5=f'''<section class="pg" style="background:{C}">
 p6=f'''<section class="pg">
 <img class="abs" src="m/ruong-big.png" style="left:-60px;top:-40px;width:1150px;height:1150px">
 <div class="abs" style="left:1080px;top:76px;width:760px">{tag('ĐIỂM 8',G)}<h1 class="h1" style="margin-top:14px;font-size:104px">Lao Chải<br>– Tả Van</h1><div class="script" style="font-size:66px;color:{R}">thung lũng Mường Hoa</div></div>
-{pol('ta-van-0','Đường vào bản','position:absolute;left:1090px;top:480px;width:250px',-5)}{pol('lao-chai-0','Nhìn từ trên cao','position:absolute;left:1340px;top:450px;width:250px',3)}{pol('ta-van-4','Bản Tả Van','position:absolute;left:1590px;top:490px;width:250px',-2)}
+{pol('ck2-rungthieng','Rừng trong bản','position:absolute;left:1090px;top:480px;width:250px',-5)}{pol('ck2-ruongdeck','Ngồi ngắm ruộng','position:absolute;left:1340px;top:450px;width:250px',3)}{pol('ta-van-4','Bản Tả Van','position:absolute;left:1590px;top:490px;width:250px',-2)}
 <div class="abs row3" style="left:1090px;top:820px;width:760px;grid-template-columns:repeat(3,1fr)">
 <div><b>Cuối tháng 8–9</b><span>lúa chín vàng. Tháng 5–6 là mùa nước đổ.</span></div><div><b>8–12 km</b><span>đi bộ. Nên có người bản địa dẫn đường.</span></div><div><b>Sau mưa trơn</b><span>mang giày bám, áo mưa mỏng.</span></div></div>
 <div class="abs" style="left:70px;top:630px;width:400px">{note('Góc chụp',['Đứng trên bờ ruộng cao, chụp xuống','Lấy người nhỏ giữa ruộng lớn','Nắng xiên 7–8 giờ và 16–17 giờ'],rot=-3)}</div>
