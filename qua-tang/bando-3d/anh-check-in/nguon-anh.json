@@ -36,15 +36,6 @@
   ]
  },
  {
-  "file": "ck-chua.jpg",
-  "anh_goc": "https://i.pinimg.com/originals/8f/e3/5c/8fe35cb2665de842ffa16da3c31d60a1.jpg",
-  "nguon": "https://www.pinterest.com/pin/363313894964549737/",
-  "kich_thuoc_goc": [
-   1377,
-   1722
-  ]
- },
- {
   "file": "ck-cabin.jpg",
   "anh_goc": "https://i.pinimg.com/originals/f8/a7/89/f8a7892be9314a66178459e991a91329.jpg",
   "nguon": "https://www.pinterest.com/glad_art/sapa-vietnam/",
@@ -105,6 +96,15 @@
   "kich_thuoc_goc": [
    1039,
    1559
+  ]
+ },
+ {
+  "file": "ck-dai-tuong.jpg",
+  "anh_goc": "https://i.pinimg.com/originals/96/5a/14/965a14b52f595783708d13eff2c3fdfe.jpg",
+  "nguon": "https://www.pinterest.com/pin/410883166025226030/",
+  "kich_thuoc_goc": [
+   564,
+   705
   ]
  }
 ]

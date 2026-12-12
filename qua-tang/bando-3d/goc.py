@@ -4,7 +4,7 @@ GOC=[
 ('sun-plaza','Sun Plaza – mái vòm đồng hồ','Giữa quảng trường, đối diện cửa vòm; người chụp ngồi thấp, góc rộng.','8–9 giờ sáng hoặc tối khi lên đèn.','Áo dạ, khăn len tông kem – nâu; đợi xe điện rời cửa rồi bấm.'),
 ('ho','Hồ Sa Pa','Lan can bờ hồ phía đối diện phố, để mặt hồ in bóng thị trấn.','Sáng sớm nước lặng, hoặc 17–17:30 hoàng hôn.','Tựa lan can, nghiêng người nhìn ra hồ; cành cây làm tiền cảnh.'),
 ('cot-moc','Cột mốc 3.143 m – đỉnh Fansipan','Cạnh cột mốc inox; người chụp đứng thấp, chếch 45°.','9–11 giờ, trước khi mây kéo lên.','Có thể xếp hàng 15–30 phút: nghĩ dáng trước. Áo khoác sáng màu.'),
-('chua','Chùa trên đỉnh trong mây','Lối đá dẫn lên chùa; chụp từ sau lưng, hướng vào mái chùa.','Ngày nhiều sương lại càng đẹp.','Dáng quay lưng, bước đi; áo trắng hoặc đen. Ăn mặc kín đáo.'),
+('dai-tuong','Đại tượng Phật trên biển mây','Lan can lối bậc lên đỉnh, nhìn xuống Đại tượng Phật A Di Đà.','8–10 giờ sáng, khi biển mây còn phủ.','Quay lưng, đội nón lá, áo trơn màu trầm; để tượng Phật nằm ở 1/3 khung hình.'),
 ('cabin','Cabin cáp treo Fansipan','Ghế sát vách kính, quay về phía thung lũng Mường Hoa.','Chuyến sớm 7:30–8:30, ít người.','Tắt flash để kính không lóa; ngồi nghiêng, tay vịn thành ghế.'),
 ('ban-tay','Bàn tay khổng lồ – Moana','Đứng trong lòng bàn tay; người chụp ở chân bậc, lùi xa.','Khoảng 1 giờ trước hoàng hôn.','Váy xòe cho gió thổi. Khu này bán vé và cho thuê váy: hỏi giá trước.'),
 ('guong','Gương trời & đàn piano – Moana','Ngồi bên đàn giữa mặt gương; người chụp hạ máy sát mặt nước.','Trời trong, ít gió để mặt gương phẳng.','Váy trắng, tóc xõa; chụp dọc để lấy trọn bóng phản chiếu.'),
