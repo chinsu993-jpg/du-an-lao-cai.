@@ -1,67 +1,92 @@
-# Câu lệnh tạo bản đồ 3D Sa Pa bằng ChatGPT
+# Câu lệnh ChatGPT: bản đồ 3D Sa Pa (bản 2)
 
-## Cách làm
-1. Mở ChatGPT, tạo **một** cuộc trò chuyện mới. Làm hết các bước trong cùng cuộc trò chuyện đó, để các ảnh giữ cùng một phong cách.
-2. Đính kèm 2 ảnh mẫu (bản đồ Ý và Na Uy), dán **Câu lệnh 1**. Nếu chưa ưng, bấm tạo lại hoặc nhắn sửa (ví dụ: "núi cao hơn", "ít sương hơn", "bỏ chữ đi").
-3. Tải ảnh ưng nhất về (chọn bản lớn nhất).
-4. Dán lần lượt **Câu lệnh 2 → 11** để có từng điểm riêng, nền trong suốt.
-5. Gửi toàn bộ ảnh cho em. Em ghép số, tên tiếng Việt, thời gian tham quan, đường đi, danh sách việc nên làm, la bàn và con dấu.
-
-**Lưu ý:** luôn dặn ChatGPT **không viết chữ** vào ảnh. Nó viết tiếng Việt có dấu rất hay sai, nên chữ để em thêm sau.
+Làm hết các bước trong **một** cuộc trò chuyện để giữ cùng một phong cách. Đính kèm ảnh bản đồ Sa Pa đã tạo lần trước, cùng 2 ảnh mẫu Ý và Na Uy.
 
 ---
 
-## Câu lệnh 1: bản đồ tổng thể (quan trọng nhất)
+## A. Bản đồ tổng thể (tạo lại từ đầu)
 
 ```
-Use the two attached images only as style reference.
+Use the attached images only as style reference. Match the style of the attached Sa Pa map, but follow the layout below exactly.
 
-Create a photorealistic miniature 3D diorama map of Sa Pa town and its surrounding valley in Lao Cai, northern Vietnam. The landmass is a thick handcrafted relief model with layered clay and wood edges, resting on a sheet of cream paper with a soft shadow. Viewed from above at about 40 degrees. Tilt-shift miniature look, handcrafted model, soft warm morning light, very high detail, natural muted colours.
+STYLE
+A photorealistic handcrafted miniature diorama map, like a museum relief model. Thick landmass with 3 layered edges (clay, cream plaster, wood), resting on plain warm cream paper with a soft natural shadow. Camera looks down at about 40 degrees, slight tilt-shift. Soft warm morning light from the top left. Rich but natural colours: deep pine green, golden rice, grey stone, terracotta roofs, turquoise water. Very high detail, crisp and sharp everywhere.
 
-Keep this layout:
-- Left (west): the tall Hoang Lien Son mountain range. Its highest peak is Fansipan, with a small silver triangular summit marker and a red flag with a yellow star, low clouds around it. A red cable car line runs from the peak down to a small station near the centre.
-- Top left: a winding mountain pass road over a ridge with a small stone gate on the crest (O Quy Ho pass), and just below it a tall white waterfall with a small red footbridge (Silver Waterfall).
-- Centre: Sa Pa town. A small grey stone gothic church with one bell tower on an open square, surrounded by cream colonial-style houses with red roofs, next to a small blue lake.
-- Right of the town: a forested rocky hill with sharp grey limestone pinnacles and pink peach blossom trees (Ham Rong mountain).
-- Just below the town: a small village of dark wooden H'Mong houses beside a stream, with a wooden water wheel (Cat Cat village).
-- Bottom right: a wide valley with golden-green rice terraces, a winding river, two small villages of wooden houses and a few water buffalo (Lao Chai and Ta Van, Muong Hoa valley).
-- Pine forests and soft mist across the mountains.
+SUBJECT
+Sa Pa town and its valley in Lao Cai, northern Vietnam. Make each landmark slightly oversized and clearly separated from its neighbours, so each one is easy to recognise at a glance.
 
-Leave clean empty cream paper on the left and right edges for text.
-Absolutely no text, letters, labels or numbers anywhere in the image.
-Wide landscape format.
+LAYOUT (positions in the image)
+1. Top left, highest point: Fansipan summit, a rocky grey peak rising above a sea of white clouds. On the top a small shiny silver triangular summit marker and a red Vietnamese flag with a yellow star. Just below the summit, a large bronze seated Buddha statue and a small group of Vietnamese pagodas with red curved roofs.
+2. From Fansipan down to the left-centre: a cable car line with 3 red cabins, ending at a cable car station with a curved Vietnamese-style roof.
+3. Top centre: a winding mountain pass road with many hairpin bends climbing over a ridge, a small stone gate on the crest (O Quy Ho pass), clouds drifting over it.
+4. Upper centre, just below the pass: a tall white waterfall falling over grey rocks into a pool, with a small red footbridge (Silver Waterfall).
+5. Centre: Sa Pa town. An open stone square with a grey stone gothic church (one square bell tower with a pointed spire, at the front of the church). Around it cream French colonial houses with red roofs, and a cream-yellow French colonial train station with a small clock tower, with a small red mountain train on a track running from it to the cable car station.
+6. Next to the square, lower centre: a small night market with colourful tents and warm string lights.
+7. Right of the town: a forested hill with sharp grey limestone pinnacles, pink peach blossom gardens, stone steps and a round wooden viewing deck on top (Ham Rong mountain).
+8. Below the town, centre-right: a small blue lake with tiny swan pedal boats, lined with pine trees.
+9. Bottom left: a H'Mong village of dark wooden houses with grey roofs on a slope beside a rocky stream with small waterfalls, a large wooden water wheel and a small suspension bridge (Cat Cat village).
+10. Bottom right: a wide valley with golden-green rice terraces curving along the hills, a turquoise river with a suspension bridge, two villages of wooden stilt houses with smoke from the roofs, and a few water buffalo (Lao Chai and Ta Van, Muong Hoa valley).
+11. Pine forest, pink peach trees and wisps of mist spread naturally across the mountains.
+
+COMPOSITION
+Wide landscape format. The landmass fills about 85% of the width, centred slightly to the left. Leave clean empty cream paper in the top right corner (for a title) and in the bottom left corner (for notes).
+
+DO NOT
+No text, letters, numbers, signs or labels anywhere. No modern high-rise buildings. No cars. No people larger than the houses.
+
+OUTPUT
+Highest resolution available.
 ```
 
 ---
 
-## Câu lệnh 2 → 11: từng điểm riêng
+## B. Nếu muốn giữ ảnh cũ, chỉ sửa vài chỗ
 
-Dán câu mở đầu này, rồi thêm phần mô tả của từng điểm ở dưới:
+Dán từng câu một, mỗi lần một thay đổi:
 
 ```
-Same style as the map above. A single miniature 3D diorama of the subject below, standing on a small rounded clay base with layered edges. Isometric view from about 35 degrees above, centred, soft studio light, transparent background. No text, no letters.
-Subject:
+Keep this exact image and composition. Only change this: add a large bronze seated Buddha statue on the mountain just below the Fansipan summit marker.
 ```
-
-| Số | Điểm | Phần mô tả dán sau chữ "Subject:" |
-|---|---|---|
-| 2 | Nhà thờ đá | `The Sa Pa stone church: grey stone gothic church with one tall square bell tower and pointed roof, arched windows, small square in front with a few tiny people and pink flowers.` |
-| 3 | Đỉnh Fansipan | `Fansipan summit, 3143 m: a rocky peak above a sea of clouds, a silver triangular summit marker on a stone base, a wooden viewing deck and a red flag with a yellow star.` |
-| 4 | Cáp treo | `A red Fansipan cable car cabin hanging on a cable over green forested mountains and white clouds.` |
-| 5 | Đại tượng Phật | `A large bronze seated Buddha statue on a lotus base and stone terraces on a mountain top, surrounded by clouds and red rhododendron flowers.` |
-| 6 | Thác Bạc | `A tall white waterfall falling over mossy grey rocks into a small pool, with a small red metal footbridge across it and pine trees.` |
-| 7 | Đèo Ô Quy Hồ | `A winding mountain pass road on a green ridge, a small stone gate on the crest, clouds rolling over the ridge, sunset light.` |
-| 8 | Bản Cát Cát | `A small H'Mong village of dark wooden houses beside a clear stream, a wooden water wheel, a small wooden bridge, peach blossom trees.` |
-| 9 | Hồ Sa Pa | `A small blue lake with a swan pedal boat, cream colonial houses with red roofs along the shore, pine and peach trees.` |
-| 10 | Núi Hàm Rồng | `A forested rocky hill with sharp grey limestone pinnacles, a round wooden viewing deck, stone steps and pink peach blossom gardens.` |
-| 11 | Lao Chải – Tả Van | `Golden-green rice terraces on a hillside, a small wooden stilt house, a water buffalo and a winding river below.` |
-
-Thêm nếu muốn: chợ đêm (`a small night market with colourful tents, string lights and a grill`), nhà sàn homestay, ga cáp treo.
+```
+Keep this exact image and composition. Only change this: add a small night market with colourful tents and string lights on the square next to the church.
+```
+```
+Keep this exact image and composition. Only change this: add a small red mountain train on a track running from the yellow station building to the cable car station.
+```
+```
+Regenerate this exact image at the highest resolution available. Keep everything the same, make all details sharp.
+```
 
 ---
 
-## Nếu ChatGPT làm chưa đúng
-- **Có chữ trong ảnh:** nhắn `Remove all text and letters from the image, keep everything else the same.`
-- **Nền không trong suốt:** nhắn `Make the background fully transparent.` Nếu vẫn không được, để nền trắng trơn, em tự tách nền.
-- **Sai bố cục bản đồ:** nhắn cụ thể chỗ cần đổi, ví dụ `Move the waterfall to the top left, keep everything else.`
-- **Ảnh nhỏ hoặc mờ:** nhắn `Regenerate at the highest resolution available.`
+## C. Từng điểm riêng (dùng cho trang chi tiết, slide, web)
+
+Bước 1: dán câu này **một lần**:
+
+```
+From now on, make single landmark models in the same style as the map: a photorealistic handcrafted miniature diorama on a small rounded base with 3 layered edges (clay, cream plaster, wood). Camera from about 35 degrees above, the model centred with generous empty space around it. Soft warm light from the top left, soft shadow. Plain pure white background. Square format, highest resolution. No text, letters, signs or labels. I will send the subjects one by one.
+```
+
+Bước 2: dán lần lượt từng chủ đề dưới đây, mỗi lần một dòng:
+
+1. `Sa Pa stone church: grey stone gothic church with one square bell tower and pointed spire at the front, tall arched windows, a stone square in front with a few tiny people and flower beds.`
+2. `Fansipan summit at 3,143 m: a rocky grey peak above a sea of clouds, a shiny silver triangular summit marker on a stone base, a small wooden viewing deck, a red Vietnamese flag with a yellow star.`
+3. `Great Buddha of Fansipan: a large bronze seated Buddha statue on a lotus base and stone terraces on a mountain top, clouds around, red rhododendron flowers.`
+4. `Fansipan cable car: one red cable car cabin hanging on a steel cable above pine forest and clouds, a tall steel pylon beside it.`
+5. `Muong Hoa mountain train: a small red vintage-style mountain train on a track climbing a green slope, a cream-yellow French colonial station with a small clock tower.`
+6. `Silver Waterfall: a tall white waterfall falling over mossy grey rocks into a clear pool, a small red footbridge across, pine trees.`
+7. `O Quy Ho pass: a winding road with hairpin bends over a green ridge, a small stone gate on the crest, clouds rolling over, golden sunset light.`
+8. `Cat Cat village: dark wooden H'Mong houses with grey roofs beside a rocky stream, a large wooden water wheel, a small suspension bridge, peach blossom trees.`
+9. `Sa Pa lake: a small turquoise lake with two swan pedal boats, cream French colonial houses with red roofs on the shore, pine trees.`
+10. `Ham Rong mountain: a forested hill with sharp grey limestone pinnacles, pink peach blossom gardens, stone steps and a round wooden viewing deck on top.`
+11. `Lao Chai and Ta Van: golden-green rice terraces on a hillside, a wooden stilt house, two water buffalo and a turquoise river with a suspension bridge below.`
+12. `Sa Pa night market: colourful market tents with warm string lights, a charcoal grill with skewers, tiny people walking, evening light.`
+
+---
+
+## D. Nếu kết quả chưa đúng
+
+- **Có chữ trong ảnh:** `Remove every letter, number and sign. Keep everything else exactly the same.`
+- **Sai vị trí:** `Keep everything the same, but move the [waterfall] to the [top centre].`
+- **Bị mờ:** `Make it sharper and more detailed, highest resolution.`
+- **Lệch phong cách so với bản đồ:** `Match the materials, colours and lighting of the map image exactly.`
