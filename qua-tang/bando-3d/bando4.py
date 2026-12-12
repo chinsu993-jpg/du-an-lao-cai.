@@ -12,7 +12,7 @@ PTS=[(1,'Nhà thờ đá','30–45 phút',(810,380),(680,318)),
 (9,'Thung lũng Mường Hoa','ngắm, chụp ảnh',(920,770),(1095,935)),
 (10,'Ga tàu leo núi Mường Hoa','10–15 phút',(1045,425),(1200,505)),
 (11,'Chợ đêm Sa Pa','từ chập tối',(700,500),(420,555)),
-(12,'Khách sạn kiểu Pháp','nghỉ dưỡng',(945,300),(1150,190))]
+(12,'Sun Plaza Sa Pa','check-in mái vòm',(945,300),(1150,190))]
 def bando():
     lines='';tags=''
     for n,t,g,(x,y),(tx,ty) in PTS:
