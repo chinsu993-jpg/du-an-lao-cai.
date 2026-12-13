@@ -66,11 +66,11 @@ p2=f'''<section class="pg">{MAP}
 <div class="band"></div></section>'''
 
 # ---------- 3 CHON HANH TRINH
-GOI=[('Côn Minh – Núi tuyết Kiệu Tử','4 ngày 3 đêm','6.590.000 – 6.990.000đ','Muốn thấy núi tuyết gần Côn Minh, không đi xa.',True),
-('Côn Minh – Đại Lý','4 ngày 3 đêm','6.000.000 – 7.000.000đ','Lần đầu đi Vân Nam, muốn đi tàu cao tốc.',False),
-('Đại Lý – Lệ Giang – Côn Minh','5 ngày 4 đêm','10.000.000 – 15.000.000đ','Muốn thấy núi tuyết Ngọc Long, đẹp nhất tháng 11–2.',False),
-('Đại Lý – Lệ Giang – Shangri-La','6 ngày 5 đêm','12.400.000 – 17.000.000đ','Đủ sức lên cao trên 3.000 m, thích văn hoá Tạng.',False)]
-gc=''.join(f'''<div class="goi{' hot' if h else ''}">{'<div class="gtag">GIÁ ĐÃ XÁC NHẬN</div>' if h else '<div class="gtag mk">GIÁ THỊ TRƯỜNG</div>'}<h3>{a}</h3><div class="gday">{b}</div><div class="gp">{c}</div><p>{d}</p></div>''' for a,b,c,d,h in GOI)
+GOI=[('Côn Minh – Núi tuyết Kiệu Tử','4 ngày 3 đêm','6.990.000 – 7.390.000đ','Muốn thấy núi tuyết gần Côn Minh, không đi xa.',True),
+('Đại Lý – Côn Minh','4 ngày 4 đêm','6.850.000 – 7.250.000đ','Lần đầu đi Vân Nam, muốn đi tàu cao tốc.',True),
+('Đại Lý – Lệ Giang – Côn Minh','5 ngày 5 đêm','10.900.000đ','Muốn thấy núi tuyết Ngọc Long, đẹp nhất tháng 11–2.',True),
+('Đại Lý – Lệ Giang – Shangri-La','6 ngày 6 đêm','12.990.000đ','Đủ sức lên cao trên 3.000 m, thích văn hoá Tạng.',True)]
+gc=''.join(f'''<div class="goi{' hot' if i==0 else ''}">{'<div class="gtag">GIÁ ĐÃ XÁC NHẬN</div>' if h else '<div class="gtag mk">GIÁ THỊ TRƯỜNG</div>'}<h3>{a}</h3><div class="gday">{b}</div><div class="gp">{c}</div><p>{d}</p></div>''' for i,(a,b,c,d,h) in enumerate(GOI))
 p3=f'''<section class="pg">
 <div class="abs" style="left:100px;top:64px">{tag('CHỌN TRƯỚC KHI HỎI GIÁ')}<h1 class="h1" style="margin-top:12px;font-size:92px">Đi bao nhiêu ngày thì đủ?</h1></div>
 <div class="abs goigrid" style="left:100px;top:290px;width:1720px">{gc}</div>
@@ -80,7 +80,7 @@ p3=f'''<section class="pg">
 <li><b>Thị thực</b>Công ty lữ hành xin thị thực đoàn. Vào và ra cùng đoàn, không tách đoàn.</li></ul></div>
 <div class="gt" style="border-color:{G}"><div class="gth" style="background:{G}">CHƯA CÓ HỘ CHIẾU?</div><ul>
 <li style="display:block">Bắt đầu bằng tuyến Hà Khẩu – Kiến Thủy, đi bằng giấy thông hành. Xem cẩm nang Hà Khẩu.</li></ul></div></div>
-<div class="abs" style="left:100px;top:1030px;font-size:15px;color:#6b7280">Giá thị trường tra ngày 05/12/2026; giá đã xác nhận do đối tác báo ngày 09/12/2026. Mỗi khách, đón tại Lào Cai.</div>
+<div class="abs" style="left:100px;top:1030px;font-size:15px;color:#6b7280">Giá đối tác xác nhận ngày 13/12/2026, mỗi khách, đón tại Lào Cai. Tour 4 ngày đón Hà Nội thêm 400.000đ.</div>
 <div class="band"></div></section>'''
 
 # ---------- 4 CON MINH THANH PHO
@@ -204,9 +204,8 @@ p16=f'''<section class="pg" style="background:{C}">
 <div class="abs" style="left:980px;top:66px;width:860px">
 <div class="kick" style="color:{G}">BÁO GIÁ TOUR ĐÃ XÁC NHẬN</div>
 <table class="gia"><tr><th></th><th>Giá niêm yết</th><th>Với mã VANNAM10</th></tr>
-<tr><td>Côn Minh – Kiệu Tử<br><small>4 ngày 3 đêm · thấp nhất</small></td><td class="old">{vnd(6590000)}</td><td>{vnd(5931000)}</td></tr>
-<tr><td>Côn Minh – Kiệu Tử<br><small>4 ngày 3 đêm · cao nhất</small></td><td class="old">{vnd(6990000)}</td><td>{vnd(6291000)}</td></tr></table>
-<p style="font-size:19px;color:#5b6478;margin-top:10px">Đón tại Lào Cai, khởi hành Thứ Năm hằng tuần. Giá đối tác xác nhận ngày 09/12/2026, mỗi khách. Tuyến khác: hỏi báo giá.</p>
+<tr><td>Đại Lý – Côn Minh<br><small>4 ngày 4 đêm</small></td><td class="old">{vnd(6850000)}</td><td>{vnd(6165000)}</td></tr><tr><td>Côn Minh – Kiệu Tử<br><small>4 ngày 3 đêm</small></td><td class="old">{vnd(6990000)}</td><td>{vnd(6291000)}</td></tr><tr><td>Đại Lý – Lệ Giang<br><small>5 ngày 5 đêm</small></td><td class="old">{vnd(10900000)}</td><td>{vnd(9810000)}</td></tr><tr><td>Đại Lý – Shangri-La<br><small>6 ngày 6 đêm</small></td><td class="old">{vnd(12990000)}</td><td>{vnd(11691000)}</td></tr></table>
+<p style="font-size:19px;color:#5b6478;margin-top:10px">Mỗi khách, đón Lào Cai (tour 4 ngày đón Hà Nội +400.000đ). Xác nhận 13/12/2026.</p>
 <div class="ve"><div class="vl"><span>VOUCHER TẶNG BẠN</span><b>GIẢM 10%</b><i>mọi tour Vân Nam</i><div class="code">Mã: <u>VANNAM10</u></div></div><div class="vr"><img src="i/qr.png"><span>Quét để nhận<br>báo giá</span></div></div>
 <div style="font-size:25px;line-height:1.5;margin-top:30px"><b style="font-size:34px;font-family:'Playfair Display'">tripxinchao.com</b><br>Gửi mã <b>VANNAM10</b> khi đặt, trừ thẳng 10% trên giá niêm yết.</div>
 </div>
