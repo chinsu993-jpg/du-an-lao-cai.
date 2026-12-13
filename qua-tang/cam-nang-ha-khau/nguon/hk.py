@@ -11,7 +11,7 @@ p1=f'''<section class="pg" style="background:{N}">
 <div class="abs script" style="left:330px;top:640px;font-size:112px;color:{Y};transform:rotate(-5deg);text-shadow:0 4px 18px rgba(0,0,0,.5)">bước qua cầu là tới</div>
 {stamp('TRIP XIN CHÀO','CỬA KHẨU LÀO CAI',230,'#fff',12,'position:absolute;right:110px;top:70px;opacity:.92')}
 <div class="abs" style="left:110px;bottom:84px;display:flex;gap:18px">
-{''.join(f'<div class="chip"><b>{a}</b><span>{b}</span></div>' for a,b in [('01','Bản đồ tuyến đi'),('07','Điểm phải đến'),('21','Góc chụp gợi ý'),('10','Câu tiếng Trung'),('−10%','Voucher tặng kèm')])}
+{''.join(f'<div class="chip"><b>{a}</b><span>{b}</span></div>' for a,b in [('01','Bản đồ tuyến đi'),('07','Điểm phải đến'),('21','Góc chụp gợi ý'),('10','Câu tiếng Trung'),('−100K','Voucher tặng kèm')])}
 </div>
 {rp(t('bich-sac-1'),'position:absolute;right:110px;bottom:250px;width:330px;height:230px',5)}{rp(t('van-mieu-1'),'position:absolute;right:410px;bottom:220px;width:230px;height:280px',-6)}
 <div class="band"></div></section>'''
@@ -226,10 +226,10 @@ p14=f'''<section class="pg" style="background:{C}">
 <div class="abs" style="left:980px;top:66px;width:860px">
 <div class="kick" style="color:{G}">BÁO GIÁ TOUR GHÉP ĐOÀN</div>
 <table class="gia"><tr><th></th><th>Giá niêm yết</th><th>Với mã HAKHAU10</th></tr>
-<tr><td>2 ngày 1 đêm<br><small>đi Thứ Bảy</small></td><td class="old">{vnd(2400000)}</td><td>{vnd(2160000)}</td></tr>
-<tr><td>3 ngày 2 đêm<br><small>đi Thứ Sáu</small></td><td class="old">{vnd(2990000)}</td><td>{vnd(2740000)}</td></tr></table>
+<tr><td>2 ngày 1 đêm<br><small>đi Thứ Bảy</small></td><td class="old">{vnd(2400000)}</td><td>{vnd(2300000)}</td></tr>
+<tr><td>3 ngày 2 đêm<br><small>đi Thứ Sáu</small></td><td class="old">{vnd(2990000)}</td><td>{vnd(2890000)}</td></tr></table>
 <p style="font-size:19px;color:#5b6478;margin-top:10px">Đón tại Lào Cai. Giá đối tác xác nhận ngày 09/12/2026, mỗi khách. Hỏi rõ đã gồm và chưa gồm gì.</p>
-<div class="ve"><div class="vl"><span>VOUCHER TẶNG BẠN</span><b>GIẢM 10%</b><i>tối đa 250.000đ mỗi khách</i><div class="code">Mã: <u>HAKHAU10</u></div></div><div class="vr"><img src="i/qr.png"><span>Quét để nhận<br>báo giá</span></div></div>
+<div class="ve"><div class="vl"><span>VOUCHER TẶNG BẠN</span><b>GIẢM 100K</b><i>mỗi khách, trên giá niêm yết</i><div class="code">Mã: <u>HAKHAU10</u></div></div><div class="vr"><img src="i/qr.png"><span>Quét để nhận<br>báo giá</span></div></div>
 <div style="font-size:25px;line-height:1.5;margin-top:30px"><b style="font-size:34px;font-family:'Playfair Display'">tripxinchao.com</b><br>Gửi mã <b>HAKHAU10</b> khi đặt cọc.</div>
 </div>
 {stamp('TRIP XIN CHÀO','ƯU ĐÃI BẠN ĐỌC',200,'#fff',-12,'position:absolute;left:60px;top:50px;opacity:.95')}
