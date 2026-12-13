@@ -432,6 +432,7 @@ S('uu-dai', 'dem', '''<div class="trai">
 <div class="ve">
 <p style="font-size:24px; letter-spacing:3px; font-weight:600;">VOUCHER TẶNG KÈM CẨM NANG</p>
 <p class="lon2">Giảm 10%</p>
+<p><b>tối đa 250.000đ mỗi khách</b></p>
 <p class="ma">SAPA10</p>
 <p><b>Sa Pa 3 ngày 2 đêm</b></p>
 <p>Giá niêm yết: [_.___.___ đ] một khách</p>

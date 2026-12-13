@@ -227,10 +227,10 @@ p14=f'''<section class="pg" style="background:{C}">
 <div class="kick" style="color:{G}">BÁO GIÁ TOUR GHÉP ĐOÀN</div>
 <table class="gia"><tr><th></th><th>Giá niêm yết</th><th>Với mã HAKHAU10</th></tr>
 <tr><td>2 ngày 1 đêm<br><small>đi Thứ Bảy</small></td><td class="old">{vnd(2400000)}</td><td>{vnd(2160000)}</td></tr>
-<tr><td>3 ngày 2 đêm<br><small>đi Thứ Sáu</small></td><td class="old">{vnd(2990000)}</td><td>{vnd(2691000)}</td></tr></table>
+<tr><td>3 ngày 2 đêm<br><small>đi Thứ Sáu</small></td><td class="old">{vnd(2990000)}</td><td>{vnd(2740000)}</td></tr></table>
 <p style="font-size:19px;color:#5b6478;margin-top:10px">Đón tại Lào Cai. Giá đối tác xác nhận ngày 09/12/2026, mỗi khách. Hỏi rõ đã gồm và chưa gồm gì.</p>
-<div class="ve"><div class="vl"><span>VOUCHER TẶNG BẠN</span><b>GIẢM 10%</b><i>tour Hà Khẩu – Kiến Thủy</i><div class="code">Mã: <u>HAKHAU10</u></div></div><div class="vr"><img src="i/qr.png"><span>Quét để nhận<br>báo giá</span></div></div>
-<div style="font-size:25px;line-height:1.5;margin-top:30px"><b style="font-size:34px;font-family:'Playfair Display'">tripxinchao.com</b><br>Gửi mã <b>HAKHAU10</b> khi đặt, trừ thẳng 10% trên giá niêm yết.</div>
+<div class="ve"><div class="vl"><span>VOUCHER TẶNG BẠN</span><b>GIẢM 10%</b><i>tối đa 250.000đ mỗi khách</i><div class="code">Mã: <u>HAKHAU10</u></div></div><div class="vr"><img src="i/qr.png"><span>Quét để nhận<br>báo giá</span></div></div>
+<div style="font-size:25px;line-height:1.5;margin-top:30px"><b style="font-size:34px;font-family:'Playfair Display'">tripxinchao.com</b><br>Gửi mã <b>HAKHAU10</b> khi đặt cọc.</div>
 </div>
 {stamp('TRIP XIN CHÀO','ƯU ĐÃI BẠN ĐỌC',200,'#fff',-12,'position:absolute;left:60px;top:50px;opacity:.95')}
 <div class="foot" style="left:980px"><span>TRIP XIN CHÀO · {BOOK}</span><span>14 / 12</span></div><div class="band"></div></section>'''

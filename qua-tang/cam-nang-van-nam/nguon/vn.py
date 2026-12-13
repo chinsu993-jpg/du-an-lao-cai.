@@ -204,10 +204,10 @@ p16=f'''<section class="pg" style="background:{C}">
 <div class="abs" style="left:980px;top:66px;width:860px">
 <div class="kick" style="color:{G}">BÁO GIÁ TOUR ĐÃ XÁC NHẬN</div>
 <table class="gia"><tr><th></th><th>Giá niêm yết</th><th>Với mã VANNAM10</th></tr>
-<tr><td>Đại Lý – Côn Minh<br><small>4 ngày 4 đêm</small></td><td class="old">{vnd(6850000)}</td><td>{vnd(6165000)}</td></tr><tr><td>Côn Minh – Kiệu Tử<br><small>4 ngày 3 đêm</small></td><td class="old">{vnd(6990000)}</td><td>{vnd(6291000)}</td></tr><tr><td>Đại Lý – Lệ Giang<br><small>5 ngày 5 đêm</small></td><td class="old">{vnd(10900000)}</td><td>{vnd(9810000)}</td></tr><tr><td>Đại Lý – Shangri-La<br><small>6 ngày 6 đêm</small></td><td class="old">{vnd(12990000)}</td><td>{vnd(11691000)}</td></tr></table>
+<tr><td>Đại Lý – Côn Minh<br><small>4 ngày 4 đêm</small></td><td class="old">{vnd(6850000)}</td><td>{vnd(6600000)}</td></tr><tr><td>Côn Minh – Kiệu Tử<br><small>4 ngày 3 đêm</small></td><td class="old">{vnd(6990000)}</td><td>{vnd(6740000)}</td></tr><tr><td>Đại Lý – Lệ Giang<br><small>5 ngày 5 đêm</small></td><td class="old">{vnd(10900000)}</td><td>{vnd(10650000)}</td></tr><tr><td>Đại Lý – Shangri-La<br><small>6 ngày 6 đêm</small></td><td class="old">{vnd(12990000)}</td><td>{vnd(12740000)}</td></tr></table>
 <p style="font-size:19px;color:#5b6478;margin-top:10px">Mỗi khách, đón Lào Cai (tour 4 ngày đón Hà Nội +400.000đ). Xác nhận 13/12/2026.</p>
-<div class="ve"><div class="vl"><span>VOUCHER TẶNG BẠN</span><b>GIẢM 10%</b><i>mọi tour Vân Nam</i><div class="code">Mã: <u>VANNAM10</u></div></div><div class="vr"><img src="i/qr.png"><span>Quét để nhận<br>báo giá</span></div></div>
-<div style="font-size:25px;line-height:1.5;margin-top:30px"><b style="font-size:34px;font-family:'Playfair Display'">tripxinchao.com</b><br>Gửi mã <b>VANNAM10</b> khi đặt, trừ thẳng 10% trên giá niêm yết.</div>
+<div class="ve"><div class="vl"><span>VOUCHER TẶNG BẠN</span><b>GIẢM 10%</b><i>tối đa 250.000đ mỗi khách</i><div class="code">Mã: <u>VANNAM10</u></div></div><div class="vr"><img src="i/qr.png"><span>Quét để nhận<br>báo giá</span></div></div>
+<div style="font-size:25px;line-height:1.5;margin-top:30px"><b style="font-size:34px;font-family:'Playfair Display'">tripxinchao.com</b><br>Gửi mã <b>VANNAM10</b> khi đặt cọc.</div>
 </div>
 {stamp('TRIP XIN CHÀO','ƯU ĐÃI BẠN ĐỌC',200,'#fff',-12,'position:absolute;left:60px;top:50px;opacity:.95')}
 <div class="foot" style="left:980px"><span>TRIP XIN CHÀO · {BOOK}</span><span>16 / 12</span></div><div class="band"></div></section>'''
